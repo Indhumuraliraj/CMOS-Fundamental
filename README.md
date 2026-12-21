@@ -1,6 +1,4 @@
 # CMOS Inverter Robustness - Power supply scaling , Sources of variation and device variation
-
-
 ---
 
 ## Contents
@@ -24,7 +22,7 @@ A CMOS inverter is **robust** if it still behaves as an inverter when conditions
 3. **Transistor strength:** how a strong or weak PMOS or NMOS moves the switching threshold V_M and the noise margins.
 
 ### Why it matters
-Real chips are never built exactly as drawn. Dimensions drift, oxide thickness is uneven, and supply voltages are scaled down with every technology node. Robustness analysis shows whether the logic still works (a **static** question) and how fast it works (a **dynamic** question).
+Real chips are never built exactly as drawn. Dimensions drift, oxide thickness is uneven, and supply voltages are scaled down with every technology node. Robustness analysis shows whether the logic still works (a **static** ) and how fast it works (a **dynamic** ).
 
 ### Tools and setup
 - **Simulator:** ngspice
@@ -49,16 +47,15 @@ Supply power scaling lowers V_DD while the transistor sizes stay the same. As te
 ### Practical implementation
 #### Lowering the Supply voltage
 sweeps Vin while V_DD steps from 1.8 V to 0.6 V in 0.2 V steps.
-[`spice/inv_supply_sweep.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/designs/day5_inv_supplyvariation_vtc.spice)
+
+spice file: [`inv_supply_variation.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/designs/day5_inv_supplyvariation_vtc.spice)
 
 
 **Result:**
 
 ![VTC at different supply voltages](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_supply%20voltage.png)
 
-*Curve legend: dc1 = 1.8 V, dc2 = 1.6 V, dc3 = 1.4 V, dc4 = 1.2 V, dc5 = 1.0 V, dc6 = 0.8 V, dc7 = 0.6 V. The blue diagonal is Vin = Vout, so each curve crosses it at its V_M.*
-
-*Gain is calculated from two points selected on each curve in ngspice.*
+*Curve legend: dc1 = 1.8 V, dc2 = 1.6 V, dc3 = 1.4 V, dc4 = 1.2 V, dc5 = 1.0 V, dc6 = 0.8 V, dc7 = 0.6 V. The blue diagonal is Vin = Vout, so each curve crosses it at its V_M. Gain is calculated from two points selected on each curve in ngspice.*
 
 | V_DD (V) | Switching threshold V_M (V) |  Gain | Energy, 50 fF (fJ) |
 |---|---|---|---|
@@ -73,19 +70,20 @@ sweeps Vin while V_DD steps from 1.8 V to 0.6 V in 0.2 V steps.
 
 **Observations**
 - The inverter still has a full-swing, sharp VTC at every supply value.
-- The voltage gain is calculated from the slope of the inverter transition region, `|Av| = |ΔVout/ΔVin|`. Comparing the gains (9.70 at 0.6 V and 6.99 at 1.8 V), the 0.6 V case gives **about 39% higher gain**.
-- The energy figures follow directly from `E ∝ V_DD²`. The lab case gives (0.6/1.8)² = 11%, which is **89% less**.
+- In the lower voltage supply 
+     1. The voltage gain is calculated from the slope of the inverter transition region, `|Av| = |ΔVout/ΔVin|`. Comparing the gains (9.70 at 0.6 V and 6.99 at 1.8 V), the 0.6 V case gives **about 39% higher gain**.
+     2. The energy figures follow directly from `E ∝ V_DD²`. The lab case gives (0.6/1.8)² = 11%, which is **89% less**.
 
-### Advantages: gain and energy
+### Advantages in lower voltage supply: gain and energy
 
 | Advantage | This lab (1.8 V → 0.6 V) |
 |---|---|
-| Energy | 89% less (81 fJ → 9 fJ) |
-| Gain  | About 39% higher (6.99 → 9.70) |
+| Energy | 89% less (81 fJ → 9 fJ) - low energy |
+| Gain  | About 39% higher (6.99 → 9.70) - high gain |
 
 
 
-### Disadvantage: delay and poor performance
+### Disadvantage in lower voltage supply: delay and poor performance
 
 The load capacitor must be fully charged and discharged within each half period, and the time this takes depends on the supply voltage.
 
@@ -186,7 +184,8 @@ To test robustness, take the extremes:
 | Weak PMOS, strong NMOS | 0.36 | 0.1 | VTC shifts left (V_M lower) |
 
 ### Practical implementation
-[`spice/inv_device_variation.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/designs/day5_inv_devicevariation.spice) 
+
+spice file: [`inv_device_variation.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/designs/day5_inv_devicevariation.spice) 
 
 
 **Result:** the plots below are from the lab's five-step sweep. The curves dc1 to dc5 run from right to left.
@@ -225,7 +224,8 @@ To test robustness, take the extremes:
 - Curves further right have higher NM_L and lower NM_H, which is consistent with a stronger PMOS relative to the NMOS.
 - NM_H changes more than NM_L, but both margins stay large.
 
-**Conclusion of this section:** V_M and the noise margins change only by an acceptable amount, so the static CMOS inverter is robust to device variation.
+### Conclusion of this section:
+V_M and the noise margins change only by an acceptable amount, so the static CMOS inverter is robust to device variation.
 
 
 ---
