@@ -1,0 +1,44 @@
+*Model Description
+.param temp=27
+
+*Including sky130 library files
+
+.lib "sky130_fd_pr/models/sky130.lib.spice" tt
+
+*Netlist Description
+
+.param wp=1
+.param wn=0.36
+
+XM1 out in vdd vdd sky130_fd_pr__pfet_01v8 w={wp} l=0.15
+XM2 out in 0 0 sky130_fd_pr__nfet_01v8 w={wn} l=0.15
+
+Cload out 0 50f
+
+Vdd vdd 0 1.8V
+Vin in 0 1.8V
+
+.control
+    let nmoswidth = 0.36
+    let pmoswidth = 1.0
+    let widthVariation = 0
+
+    dowhile widthVariation < 5
+        alterparam wn = $&nmoswidth
+        alterparam wp = $&pmoswidth
+        reset
+
+        echo "nmos width is $&nmoswidth"
+        echo "pmos width is $&pmoswidth"
+        dc Vin 0 1.8 0.01
+
+        let nmoswidth = nmoswidth + 0.16
+        let pmoswidth = pmoswidth - 0.14
+        let widthVariation = widthVariation + 1
+    end
+
+    plot dc1.out in vs dc1.in dc2.out in vs dc2.in dc3.out in vs dc3.in dc4.out in vs dc4.in dc5.out in vs dc5.in xlabel "input voltage [V]" ylabel "output voltage [V]" title "Inverter dc characteristics as a function of width"
+.endc
+
+.end
+
