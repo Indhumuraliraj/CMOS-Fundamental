@@ -68,7 +68,7 @@ spice file: [`inv_supply_variation.spice`](https://github.com/Indhumuraliraj/CMO
 | 0.6 | 0.38 | 9.70 | 9 |
 
 
-**Observations**
+### **Observations**
 - The inverter still has a full-swing, sharp VTC at every supply value.
 - In the lower voltage supply 
      1. The voltage gain is calculated from the slope of the inverter transition region, `|Av| = |ΔVout/ΔVin|`. Comparing the gains (9.70 at 0.6 V and 6.99 at 1.8 V), the 0.6 V case gives **about 39% higher gain**.
@@ -92,7 +92,7 @@ The load capacitor must be fully charged and discharged within each half period,
 | ![1.8 V netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%201.8_spice.png) | ![1.8 V waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%201.8_waveform.png) |
 |:---:|:---:|
 
-**Observation:** the output reaches both 0 V and 1.8 V within each half period. Delay is about 0.29 ns.
+### **Observation:** the output reaches both 0 V and 1.8 V within each half period. Delay is about 0.29 ns.
 
 #### Case B: V_DD = 0.6 V, input period 20 ns, simulated for 100 ns.
 
@@ -100,7 +100,7 @@ The load capacitor must be fully charged and discharged within each half period,
 | ![0.6 V short period netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-1_spice.png) | ![0.6 V short period waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-1_waveform.png) |
 |:---:|:---:|
 
-**Observation:** the circuit fails to switch. In the first half period the output drops only from 600 mV to about 535 mV, then recovers to about 565 mV. The capacitor has no time to charge or discharge fully, so the level drifts downward cycle after cycle.
+### **Observation:** the circuit fails to switch. In the first half period the output drops only from 600 mV to about 535 mV, then recovers to about 565 mV. The capacitor has no time to charge or discharge fully, so the level drifts downward cycle after cycle.
 
 **Reason:** the half period is only 20 ns, but the delay at 0.6 V is about 90 ns. The input changes faster than the gate can respond, so the output never completes a transition.
 
@@ -110,7 +110,7 @@ The load capacitor must be fully charged and discharged within each half period,
 | ![0.6 V long period netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-2_spice.png) | ![0.6 V long period waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-2_waveform.png) |
 |:---:|:---:|
 
-**Observation:** full swing returns once the input is slowed. The logic is correct, but the circuit is far slower.
+### **Observation:** full swing returns once the input is slowed. The logic is correct, but the circuit is far slower.
 
 #### Delay comparison
 
@@ -122,7 +122,7 @@ The load capacitor must be fully charged and discharged within each half period,
 | Fall time (90% to 10%) | ~0.5 ns | ~220 ns | ~430× |
 | Rise time (10% to 90%) | ~0.6 ns | ~165 ns | ~285× |
 
-**Observation:** Lower supply voltage reduces the available charging and discharging current, increasing delay and resulting in slower switching. This leads to poorer circuit performance.
+### **Observation:** Lower supply voltage reduces the available charging and discharging current, increasing delay and resulting in slower switching. This leads to poorer circuit performance.
 
 ### Conclusion of this section:
 As technology nodes shrink, the supply voltage is reduced to minimise power and energy consumption. Lower supply voltage reduces energy significantly and can improve voltage gain under certain operating conditions. However, it also reduces the available charging and discharging current, increasing delay and slowing circuit performance. Therefore, low-voltage operation offers lower energy consumption but comes at the cost of increased delay, which is a key trade-off compared with higher-voltage operation.
