@@ -49,12 +49,12 @@ Supply power scaling lowers V_DD while the transistor sizes stay the same. As te
 ### Practical implementation
 #### Lowering the Supply voltage
 sweeps Vin while V_DD steps from 1.8 V to 0.6 V in 0.2 V steps.
-[`spice/inv_supply_sweep.spice`](spice/inv_supply_sweep.spice)
+[`spice/inv_supply_sweep.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/designs/day5_inv_supplyvariation_vtc.spice)
 
 
 **Result:**
 
-![VTC at different supply voltages](images/day5_supply_voltage.png)
+![VTC at different supply voltages](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_supply%20voltage.png)
 
 *Curve legend: dc1 = 1.8 V, dc2 = 1.6 V, dc3 = 1.4 V, dc4 = 1.2 V, dc5 = 1.0 V, dc6 = 0.8 V, dc7 = 0.6 V. The blue diagonal is Vin = Vout, so each curve crosses it at its V_M.*
 
@@ -91,7 +91,7 @@ The load capacitor must be fully charged and discharged within each half period,
 
 #### Case A: V_DD = 1.8 V, input period 4 ns, simulated for 10 ns.
 
-| ![1.8 V netlist](images/day5_trans_1_8_spice.png) | ![1.8 V waveform](images/day5_trans_1_8_waveform.png) |
+| ![1.8 V netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%201.8_spice.png) | ![1.8 V waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%201.8_waveform.png) |
 |:---:|:---:|
 
 **Observation:** the output reaches both 0 V and 1.8 V within each half period. Delay is about 0.29 ns.
@@ -99,7 +99,7 @@ The load capacitor must be fully charged and discharged within each half period,
 #### Case B: V_DD = 0.6 V, input period 40 ns, simulated for 100 ns.
 
 
-| ![0.6 V short period netlist](images/day5_trans_0_6-1_spice.png) | ![0.6 V short period waveform](images/day5_trans_0_6-1_waveform.png) |
+| ![0.6 V short period netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-1_spice.png) | ![0.6 V short period waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-1_waveform.png) |
 |:---:|:---:|
 
 **Observation:** the circuit fails to switch. In the first half period the output drops only from 600 mV to about 535 mV, then recovers to about 565 mV. The capacitor has no time to charge or discharge fully, so the level drifts downward cycle after cycle.
@@ -109,7 +109,7 @@ The load capacitor must be fully charged and discharged within each half period,
 #### Case C: V_DD = 0.6 V, input period 1000 ns, simulated for 2500 ns.
 
 
-| ![0.6 V long period netlist](images/day5_trans_0_6-2_spice.png) | ![0.6 V long period waveform](images/day5_trans_0_6-2_waveform.png) |
+| ![0.6 V long period netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-2_spice.png) | ![0.6 V long period waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-2_waveform.png) |
 |:---:|:---:|
 
 **Observation:** full swing returns once the input is slowed. The logic is correct, but the circuit is far slower.
@@ -142,7 +142,7 @@ The terms that fabrication can disturb are **W**, **L** and **t_ox**.
 
 ### 3.1 Etching
 
-![Ideal and actual mask](images/etching.png)
+![Ideal and actual mask](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/etching.png)
 
 Etching removes material to form the poly gate and diffusion shapes, so it **defines the structure** of the transistor.
 
@@ -153,7 +153,7 @@ Etching removes material to form the poly gate and diffusion shapes, so it **def
 
 ### 3.2 Oxidation
 
-![Ideal and actual oxidation](images/oxidation.png)
+![Ideal and actual oxidation](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/oxidation.png)
 
 Oxidation grows the insulating layer between the gate and the channel. 
 The left drawing shows the **ideal** process: a gate oxide of uniform thickness t_ox under the poly gate. 
@@ -186,16 +186,16 @@ To test robustness, take the extremes:
 | Weak PMOS, strong NMOS | 0.36 | 0.1 | VTC shifts left (V_M lower) |
 
 ### Practical implementation
-[`spice/inv_device_variation.spice`](spice/inv_device_variation.spice) 
+[`spice/inv_device_variation.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/designs/day5_inv_devicevariation.spice) 
 
 
 **Result:** the plots below are from the lab's five-step sweep. The curves dc1 to dc5 run from right to left.
 
-![Device variation VTC](images/day5_device_variation.png)
+![Device variation VTC](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_device%20variation.png)
 
 ### Annotated view: what the three labels mean
 
-![Annotated variation](images/day5_device_variation1.png)
+![Annotated variation](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_device%20variation1.png)
 
 | Annotation | Definition | What it tells you |
 |---|---|---|
