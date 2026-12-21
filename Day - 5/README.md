@@ -74,7 +74,7 @@ spice file: [`inv_supply_variation.spice`](https://github.com/Indhumuraliraj/CMO
      1. The voltage gain is calculated from the slope of the inverter transition region, `|Av| = |ΔVout/ΔVin|`. Comparing the gains (9.70 at 0.6 V and 6.99 at 1.8 V), the 0.6 V case gives **about 39% higher gain**.
      2. The energy figures follow directly from `E ∝ V_DD²`. The lab case gives (0.6/1.8)² = 11%, which is **89% less**.
 
-### Advantages in lower voltage supply: gain and energy
+### 2.1 Advantages in lower voltage supply: gain and energy
 
 | Advantage | This lab (1.8 V → 0.6 V) |
 |---|---|
@@ -83,7 +83,7 @@ spice file: [`inv_supply_variation.spice`](https://github.com/Indhumuraliraj/CMO
 
 
 ----
-### Disadvantage in lower voltage supply: delay and poor performance
+### 2.1Disadvantage in lower voltage supply: delay and poor performance
 
 The load capacitor must be fully charged and discharged within each half period, and the time this takes depends on the supply voltage.
 
@@ -148,6 +148,8 @@ Etching removes material to form the poly gate and diffusion shapes, so it **def
 - The diffusion width sets the channel width W.
 - The ideal mask has straight edges, but the actual etched shape  is irregular.
 - Since I_D is proportional to W/L, any error in W or L has a direct impact on drain current and dealy.
+  
+---
 
 ### 3.2 Oxidation
 
@@ -192,15 +194,17 @@ spice file: [`inv_device_variation.spice`](https://github.com/Indhumuraliraj/CMO
 
 ![Device variation VTC](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_device%20variation.png)
 
-### Annotated view: what the three labels mean
+### Annotated view:
 
-![Annotated variation](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_device%20variation1.png)
 
 | Annotation | Definition | What it tells you |
 |---|---|---|
 | **Variation in NM_H** | NM_H = V_OH − V_IH | How much the logic-1 noise margin changes between the extreme curves |
 | **Shift in V_M** | V_M is where Vin = Vout | How far the switching point moves left or right |
 | **Variation in NM_L** | NM_L = V_IL − V_OL | How much the logic-0 noise margin changes between the extreme curves |
+
+![Annotated variation](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_device%20variation1.png)
+
 
 | Curve (left to right) | V_M (V) | V_IL (V) | V_IH (V) | NM_L (V) | NM_H (V) |
 |---|---|---|---|---|---|
