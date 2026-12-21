@@ -45,7 +45,7 @@ Supply power scaling lowers V_DD while the transistor sizes stay the same. As te
 
 
 ### Practical implementation
-#### Lowering the Supply voltage
+
 sweeps Vin while V_DD steps from 1.8 V to 0.6 V in 0.2 V steps.
 
 spice file: [`inv_supply_variation.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/designs/day5_inv_supplyvariation_vtc.spice)
@@ -82,19 +82,19 @@ spice file: [`inv_supply_variation.spice`](https://github.com/Indhumuraliraj/CMO
 | Gain  | About 39% higher (6.99 → 9.70) - high gain |
 
 
-
+----
 ### Disadvantage in lower voltage supply: delay and poor performance
 
 The load capacitor must be fully charged and discharged within each half period, and the time this takes depends on the supply voltage.
 
-#### Case A: V_DD = 1.8 V, input period 4 ns, simulated for 10 ns.
+#### Case A: V_DD = 1.8 V, input period 2 ns, simulated for 10 ns.
 
 | ![1.8 V netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%201.8_spice.png) | ![1.8 V waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%201.8_waveform.png) |
 |:---:|:---:|
 
 **Observation:** the output reaches both 0 V and 1.8 V within each half period. Delay is about 0.29 ns.
 
-#### Case B: V_DD = 0.6 V, input period 40 ns, simulated for 100 ns.
+#### Case B: V_DD = 0.6 V, input period 20 ns, simulated for 100 ns.
 
 
 | ![0.6 V short period netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-1_spice.png) | ![0.6 V short period waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-1_waveform.png) |
@@ -104,7 +104,7 @@ The load capacitor must be fully charged and discharged within each half period,
 
 **Reason:** the half period is only 20 ns, but the delay at 0.6 V is about 90 ns. The input changes faster than the gate can respond, so the output never completes a transition.
 
-#### Case C: V_DD = 0.6 V, input period 1000 ns, simulated for 2500 ns.
+#### Case C: V_DD = 0.6 V, input period 500 ns, simulated for 2500 ns.
 
 
 | ![0.6 V long period netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-2_spice.png) | ![0.6 V long period waveform](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_trans%200.6-2_waveform.png) |
