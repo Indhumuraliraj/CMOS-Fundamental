@@ -84,17 +84,12 @@ An ideal CMOS inverter has perfect switching characteristics.
 - The output changes instantaneously at the switching threshold.
 - The VTC has a perfectly vertical transition at the switching point.
 
-The voltage gain is:
-
-$
-A_v=\frac{dV_{out}}{dV_{in}}
-$
 
 At the ideal switching point:
 
-$
+$$
 \left|\frac{dV_{out}}{dV_{in}}\right|\rightarrow\infty
-$
+$$
 
 This represents an idealised infinite gain and instantaneous switching. It is a theoretical model; a physical transistor circuit does not achieve an infinitely sharp transition.
 
@@ -151,9 +146,9 @@ Four voltage parameters are used to determine the noise margins of a CMOS invert
 
 $V_{IL}$ is the maximum input voltage guaranteed to be recognised as logic LOW.
 
-$
+$$
 0\leq V_{in}\leq V_{IL}
-$
+$$
 
 Any input voltage within this range is interpreted as logic 0.
 
@@ -161,9 +156,9 @@ Any input voltage within this range is interpreted as logic 0.
 
 $V_{OH}$ is the minimum output voltage guaranteed to represent logic HIGH.
 
-$
+$$
 V_{OH}\leq V_{out}\leq V_{DD}
-$
+$$
 
 Any output voltage within this range represents logic 1.
 
@@ -171,9 +166,9 @@ Any output voltage within this range represents logic 1.
 
 $V_{IH}$ is the minimum input voltage guaranteed to be recognised as logic HIGH.
 
-$
+$$
 V_{IH}\leq V_{in}\leq V_{DD}
-$
+$$
 
 Any input voltage within this range is interpreted as logic 1.
 
@@ -181,9 +176,9 @@ Any input voltage within this range is interpreted as logic 1.
 
 $V_{OL}$ is the maximum output voltage guaranteed to represent logic LOW.
 
-$
+$$
 0\leq V_{out}\leq V_{OL}
-$
+$$
 
 Any output voltage within this range represents logic 0.
 
@@ -198,19 +193,19 @@ Any output voltage within this range represents logic 0.
 
 For compatible logic levels between cascaded stages, the required noise margins should be non-negative:
 
-$
+$$
 V_{OL}\leq V_{IL}
-$
+$$
 
-$
+$$
 V_{IH}\leq V_{OH}
-$
+$$
 
 For a typical inverter with separated valid logic regions, the ordering is:
 
-$
+$$
 V_{OL}<V_{IL}<V_{IH}<V_{OH}
-$
+$$
 
 ---
 
@@ -222,23 +217,23 @@ Considering transistor characteristics and practical non-idealities, the VTC of 
 
 For an input voltage in the range:
 
-$
+$$
 0\leq V_{in}\leq V_{IL}
-$
+$$
 
 the input is recognised as a valid logic LOW. The inverter output is expected to be a valid logic HIGH:
 
-$
+$$
 V_{OH}\leq V_{out}\leq V_{DD}
-$
+$$
 
 ### 5.2 Undefined or Transition Region
 
 For:
 
-$
+$$
 V_{IL}<V_{in}<V_{IH}
-$
+$$
 
 the input lies in the undefined region.
 
@@ -255,35 +250,35 @@ This region should be avoided for reliable digital logic operation.
 
 For:
 
-$
+$$
 V_{IH}\leq V_{in}\leq V_{DD}
-$
+$$
 
 the input is recognised as a valid logic HIGH. The inverter output is expected to be a valid logic LOW:
 
-$
+$$
 0\leq V_{out}\leq V_{OL}
-$
+$$
 
 ### 5.4 VTC Slope and Logic Thresholds
 
 The slope of the Voltage Transfer Characteristic is:
 
-$
+$$
 A_v=\frac{dV_{out}}{dV_{in}}
-$
+$$
 
 The slope is negative because the output voltage decreases as the input voltage increases.
 
 The two unity-gain points are used to identify $V_{IL}$ and $V_{IH}$:
 
-$
+$$
 \left.\frac{dV_{out}}{dV_{in}}\right|_{V_{in}=V_{IL}}=-1
-$
+$$
 
-$
+$$
 \left.\frac{dV_{out}}{dV_{in}}\right|_{V_{in}=V_{IH}}=-1
-$
+$$
 
 These points define the boundaries of the transition region. The slope is not necessarily $-1$ throughout the entire transition region.
 
@@ -291,15 +286,15 @@ These points define the boundaries of the transition region. The slope is not ne
 
 The switching threshold $V_M$ is the point on the VTC where input and output voltages are equal:
 
-$
+$$
 V_{in}=V_{out}=V_M
-$
+$$
 
 A switching threshold close to $V_{DD}/2$ indicates a centrally positioned switching point for a 1.8 V supply:
 
-$
+$$
 \frac{V_{DD}}{2}=0.9\text{ V}
-$
+$$
 
 ---
 
@@ -311,9 +306,9 @@ Noise margins quantify the voltage tolerance available for LOW and HIGH logic le
 
 Noise Margin Low is the voltage difference between the maximum valid input LOW voltage and the maximum output LOW voltage.
 
-$
+$$
 \boxed{NM_L=V_{IL}-V_{OL}}
-$
+$$
 
 A higher NML means that a LOW-level signal can tolerate a larger positive voltage disturbance before reaching the input transition region.
 
@@ -321,9 +316,9 @@ A higher NML means that a LOW-level signal can tolerate a larger positive voltag
 
 Noise Margin High is the voltage difference between the minimum output HIGH voltage and the minimum valid input HIGH voltage.
 
-$
+$$
 \boxed{NM_H=V_{OH}-V_{IH}}
-$
+$$
 
 A higher NMH means that a HIGH-level signal can tolerate a larger negative voltage disturbance before reaching the input transition region.
 
