@@ -9,8 +9,11 @@
 *Netlist Description
 
 
-
+*short channel*
 XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8 w=0.39 l=0.15
+
+*long channel*
+*XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8 w=5 l=2*
 
 R1 n1 in 55
 
