@@ -105,7 +105,7 @@ The gate is insulated from the channel by the oxide. Therefore, ideally, the gat
 
 ### NMOS cross-section view
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/nmos.png)
 
 **Structure explanation**
 
@@ -152,7 +152,7 @@ $$
 - The NMOS is OFF in the ideal long-channel model.
 
 ### Stage 2: Positive gate voltage and depletion
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/cut-off.png)
 
 
 When a positive $V_{GS}$ is applied:
@@ -163,7 +163,8 @@ When a positive $V_{GS}$ is applied:
 - The depletion-region width increases as the gate voltage increases.
 
 ### Stage 3: Strong inversion
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/cut-off%20-result.png
+)
 
 When $V_{GS}$ reaches the threshold voltage:
 
@@ -214,23 +215,23 @@ If $V_{GS}>V_T$ but $V_{DS}=0$, a channel exists but the ideal DC drain current 
 
 The body terminal influences the threshold voltage. This phenomenon is called the **body effect** or **substrate-bias effect**.
 
-For clarity, this README uses:
+For clarity, this repo uses:
 
 $$
-V_{SB}=V_S-V_B
+V_{SB}=0V
 $$
 
 and:
 
 $$
-V_{BS}=V_B-V_S=-V_{SB}
+V_{BS}=+V_{SB}
 $$
 
 For a conventional NMOS body-effect discussion, the body is at a lower or equal potential than the source. Therefore, $V_{SB}\geq 0$.
 
 ### Case 1: $V_{SB}=0$ V
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/body(vbs)%20%3D%200.png)
 
 When source and body are at the same potential:
 
@@ -241,6 +242,7 @@ $$
 - The source-body junction has no externally applied reverse bias.
 - The threshold voltage is the zero-body-bias threshold voltage.
 - The gate needs the normal threshold voltage to establish strong inversion.
+- 
 
 $$
 \boxed{V_T=V_{T0}}
@@ -248,8 +250,11 @@ $$
 
 Here, $V_{T0}$ is the threshold voltage when source and body are at the same potential.
 
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/body(vbs)%20%3D%200-result.png)
+
 ### Case 2: $V_{SB}>0$ V
-![image]()
+
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/body(vbs)%3D%2Bve.png)
 
 When the source is at a higher potential than the body:
 
@@ -269,6 +274,8 @@ $$
 $$
 
 This is the body effect.
+
+![imge](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/body(vbs)%3D%2Bve-result.png)
 
 ### Body-effect equation
 
@@ -330,12 +337,12 @@ where $\varepsilon_{ox}$ is oxide permittivity and $t_{ox}$ is oxide thickness.
 
 ## 2.4 Linear (resistive) region
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/linear.png)
 
 When the gate-to-source voltage exceeds the threshold voltage, an inversion channel forms.
 
 $$
-V_{GS}>V_T
+V_{GS} > V_T
 $$
 
 If a small positive drain-to-source voltage is applied, electrons move from source towards drain. Conventional current $I_D$ is in the opposite direction, from drain towards source.
@@ -644,7 +651,9 @@ This is the **onset of pinch-off** and the boundary between the linear and satur
 ### What is pinch-off?
 
 Pinch-off is the condition in which the inversion channel becomes very thin and approaches zero charge at the drain end.
-![image]()
+
+| ![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/pinch%20off%20start.png) | ![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/pinch%20off%20end.png) |
+|:--:|:--:|
 
 When $V_{DS}$ increases beyond the pinch-off voltage:
 
@@ -791,7 +800,7 @@ The analytical equations help us understand ideal MOSFET behaviour. However, rea
 
 SPICE uses compact transistor models to calculate circuit behaviour while accounting for many of these effects.
 
-For this project, the aim is to sweep the drain voltage for different gate voltages and observe the NMOS $I_D$-versus-$V_{DS}$ characteristics.
+For this repo, the aim is to sweep the drain voltage for different gate voltages and observe the NMOS $I_D$-versus-$V_{DS}$ characteristics.
 
 ## 3.2 Tools and model files
 
@@ -823,7 +832,11 @@ The following is a basic example netlist for an NMOS DC-characterisation experim
 
 ### Example: NMOS $I_D$-$V_{DS}$ netlist
 
-![image]()
+#### NMOS Circuit Design
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/circuit%20design.png )
+
+#### NMOS netlist
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/netlist.png)
 
 This is an illustrative netlist. Confirm the model's supported geometry and the exact library include path before running it.
 
@@ -840,7 +853,7 @@ This is an illustrative netlist. Confirm the model's supported geometry and the 
 | `VGS in 0 1.8V` | Defines the gate voltage source between the gate node and ground. |
 | `.control` | Begins the ngspice control-command block. |
 | `dc Vdd 0 1.8 0.1 Vin 0 1.8 0.2` | Performs a DC sweep. |
-| `setplot dc1 (plot -i(VDS))` | Plots current with the sign reversed to show positive NMOS drain-current magnitude for this source orientation. |
+| `setplot dc1`| Plots current with the sign reversed to show positive NMOS drain-current magnitude for this source orientation. |
 | `.endc` | Ends the control block. |
 | `.end` | Ends the SPICE netlist. |
 
@@ -865,7 +878,7 @@ XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8 W=5 L=2
 
 The source and body are grounded. The drain voltage is swept and the gate voltage is stepped.
 
-### Why is the current plotted with a negative sign?
+**NOTE** 
 
 SPICE defines current through an independent voltage source using a reference direction. The current through `VDS` may be negative when the NMOS draws current from the positive supply node.
 
@@ -913,7 +926,7 @@ For an interactive ngspice session, the `.control` block runs the DC sweep and o
 
 ## 3.5 Understanding the ID–VDS graph
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/day1_idvds.png)
 
 The graph plots:
 
