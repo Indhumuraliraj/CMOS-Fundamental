@@ -1,8 +1,6 @@
 # CMOS Inverter Characterization and Noise Margin Analysis (`sky130A` @ \(V_{DD}=1.8\text{ V}\))
 
-DC and transient characterization of a static CMOS inverter implemented using the SkyWater 130 nm (`sky130A`) Process Design Kit (PDK) and simulated using `ngspice`.
 
-This experiment studies the Voltage Transfer Characteristic (VTC), ideal and practical inverter behaviour, real-time noise disturbances, noise margins, transient response, and the effect of PMOS sizing on CMOS inverter performance.
 
 ---
 
@@ -19,8 +17,7 @@ This experiment studies the Voltage Transfer Characteristic (VTC), ideal and pra
 9. [Lab Work – Five Simulation Plots and Observations](#9-lab-work--five-simulation-plots-and-observations)
 10. [Comparison and Key Observations](#10-comparison-and-key-observations)
 11. [Conclusion](#11-conclusion)
-12. [Repository Structure](#12-repository-structure)
-13. [How to Run](#13-how-to-run)
+
 
 ---
 
@@ -78,6 +75,7 @@ The inverter is evaluated using DC analysis to obtain its VTC and transient anal
 ## 3. Three Cases of CMOS Inverter Behaviour
 
 ### 3.1 Case 1 – Ideal CMOS Inverter
+![ideal](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/ideal.png)
 
 An ideal CMOS inverter has perfect switching characteristics.
 
@@ -104,6 +102,8 @@ This represents an idealised infinite gain and instantaneous switching. It is a 
 
 ### 3.2 Case 2 – Practical CMOS Inverter
 
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/less%20practical.png)
+
 In a practical CMOS inverter, the output does not change instantaneously.
 
 Transistor characteristics and non-ideal circuit effects produce a finite transition region in the VTC.
@@ -120,6 +120,8 @@ The voltage gain is finite. Around the switching region, a small change in input
 Parasitic resistance and capacitance also affect transient charging and discharging. In a DC VTC sweep, capacitance does not by itself determine the static curve; the DC curve is primarily determined by transistor characteristics, operating conditions, and loading.
 
 ### 3.3 Case 3 – Real-Time CMOS Inverter
+
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/partical.png)
 
 In an actual CMOS circuit, the inverter operates under real electrical conditions and is exposed to unwanted disturbances.
 
@@ -326,6 +328,7 @@ Noise Margin High is the voltage difference between the minimum output HIGH volt
 A higher NMH means that a HIGH-level signal can tolerate a larger negative voltage disturbance before reaching the input transition region.
 
 ### 6.3 Noise Margin Summary
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/summary.png)
 
 | Parameter | Equation | Meaning |
 |---|---|---|
@@ -464,7 +467,7 @@ Five VTC plots are used to compare the inverter response for different transisto
 
 ### Run 1 – Equal NMOS and PMOS Widths
 
-![CMOS inverter VTC Run 1](plots/vtc-1.png)
+![CMOS inverter VTC Run 1](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/vtc-1.png)
 
 **Observation:**
 
@@ -472,7 +475,7 @@ The inverter output remains close to 1.8 V for a LOW input and decreases as the 
 
 ### Run 2 – PMOS Width of 0.72 µm
 
-![CMOS inverter VTC Run 2](plots/vtc-2.png)
+![CMOS inverter VTC Run 2](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/vtc-2.png)
 
 **Observation:**
 
@@ -480,7 +483,7 @@ Increasing the PMOS width to 0.72 µm, while keeping the NMOS width at 0.36 µm,
 
 ### Run 3 – PMOS Width of 1.08 µm
 
-![CMOS inverter VTC Run 3](plots/vtc-3.png)
+![CMOS inverter VTC Run 3](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/vtc-3.png)
 
 **Observation:**
 
@@ -488,7 +491,7 @@ The switching threshold increases to 0.90 V. NML and NMH increase to 0.71 V and 
 
 ### Run 4 – PMOS Width of 1.44 µm
 
-![CMOS inverter VTC Run 4](plots/vtc-4.png)
+![CMOS inverter VTC Run 4](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/vtc-4.png)
 
 **Observation:**
 
@@ -496,7 +499,7 @@ The switching threshold is 0.89 V. NMH reaches 0.78 V, the highest value among t
 
 ### Run 5 – PMOS Width of 1.80 µm
 
-![CMOS inverter VTC Run 5](plots/vtc-5.png)
+![CMOS inverter VTC Run 5](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%204/images/vtc-5.png)
 
 **Observation:**
 
@@ -575,47 +578,3 @@ The experiment demonstrates that increasing transistor width beyond an appropria
 
 ---
 
-## 12. Repository Structure
-
-```text
-.
-├── netlists/
-│   └── cmos_inverter_vtc_tran.spice
-├── plots/
-│   ├── vtc-1.png
-│   ├── vtc-2.png
-│   ├── vtc-3.png
-│   ├── vtc-4.png
-│   └── vtc-5.png
-└── README.md
-```
-
----
-
-## 13. How to Run
-
-### Requirements
-
-- `ngspice`
-- SkyWater `sky130A` PDK
-- CMOS inverter SPICE netlist
-
-### Execution
-
-1. Install `ngspice` and configure the `sky130A` model library path.
-2. Confirm that the NMOS and PMOS model names in the netlist match the installed PDK.
-3. Run the simulation:
-
-```bash
-ngspice netlists/cmos_inverter_vtc_tran.spice
-```
-
-4. Execute the DC sweep and transient analysis defined in the netlist.
-5. Save the five VTC plots in the `plots/` directory.
-6. Compare the extracted voltage parameters and transient measurements with the tables in this README.
-
----
-
-**Technology:** SkyWater SKY130  
-**Simulation:** ngspice  
-**Supply Voltage:** 1.8 V
