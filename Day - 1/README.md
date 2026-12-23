@@ -21,7 +21,7 @@
    - [3.3 SPICE netlist and command explanation](#33-spice-netlist-and-command-explanation)
    - [3.4 Running the simulation](#34-running-the-simulation)
    - [3.5 Understanding the ID–VDS graph](#35-understanding-the-idvds-graph)
-   - [3.6 Important SPICE commands](#37-important-spice-commands)
+   - [3.6 Important SPICE commands](#36-important-spice-commands)
 4. [Conclusion](#4-conclusion)
 
 
@@ -938,7 +938,7 @@ The gate voltage $V_{GS}$ is held at one value during a drain-voltage sweep. The
 Condition:
 
 $$
-V_{GS}<V_T
+V_{GS} < V_T
 $$
 
 - No strong inversion channel is formed.
@@ -950,13 +950,13 @@ $$
 Condition:
 
 $$
-V_{GS}>V_T
+V_{GS} > V_T
 $$
 
 and:
 
 $$
-V_{DS}<V_{GS}-V_T
+V_{DS} < V_{GS}-V_T
 $$
 
 - A continuous inversion channel exists.
@@ -990,7 +990,6 @@ Increasing $V_{GS}$:
 Therefore, the curve for a higher gate voltage lies above the curve for a lower gate voltage.
 
 ---
-
 
 
 ## 3.6 Important SPICE commands
