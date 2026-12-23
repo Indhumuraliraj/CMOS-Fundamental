@@ -597,7 +597,7 @@ I_D=\beta_n(0.0275-0.00125)
 
 A numerical current cannot be calculated without a numerical value for \(\beta_n\), which depends on mobility, oxide capacitance and device dimensions.
 
-## 2.6 Saturation region and pinch-off
+## 2.6 Saturation region
 
 As \(V_{DS}\) increases, the channel potential near the drain also increases.
 
@@ -1157,13 +1157,10 @@ The `tt` keyword selects the typical process corner in the model library. The ex
 ---
 
 
-## Conclusion
+## 4. Conclusion
 
 - NMOS is a four-terminal MOSFET consisting of Gate, Drain, Source and Body.
 - The transistor operates in three regions: **Cut-off, Linear and Saturation**, depending on the applied gate-to-source and drain-to-source voltages.
-       1. **Cut-off region:** When \(V_{GS}<V_T\), a strong inversion channel is absent and the ideal drain current is approximately zero.
-        2. **Linear region:** When \(V_{GS}>V_T\) and \(V_{DS}<V_{GS}-V_T\), a continuous channel exists and the device behaves approximately as a voltage-controlled resistor.
-        3. **Saturation region:** When \(V_{DS}\geq V_{GS}-V_T\), pinch-off begins near the drain and the current becomes primarily controlled by gate overdrive in the ideal long-channel model.
 - **Threshold Voltage (\(V_T\))** is the minimum gate-to-source voltage required to form a strong inversion channel.
 - **Body Effect** explains how the threshold voltage increases when the body-to-source reverse-bias voltage increases.
 - In the **Cut-off Region**, \(V_{GS} < V_T\), so the transistor remains OFF and ideally no drain current flows.
