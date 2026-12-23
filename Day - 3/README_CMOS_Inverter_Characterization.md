@@ -429,7 +429,7 @@ The PMOS width is varied across five simulation runs.
 
 ### 4.3 Simulation Netlist
 
-**VTC simulation script:** [View `day3_inv_vtc.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/design/day3_inv_vtc.spice)
+**VTC simulation script:** [`day3_inv_vtc.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/design/day3_inv_vtc.spice)
 
 
 
@@ -457,19 +457,19 @@ The output rise time is measured from 10% to 90% of the output swing. The output
 
 **Rise Time:**
 
-$$
-t_r = t_{90%} - t_{10%}
-$$
+```math
+t_r = t_{90\%} - t_{10\%}
+```
 
 **Fall Time:**
 
-$$
-t_f = t_{10%} - t_{90%}
-$$
+```math
+t_f = t_{10\%} - t_{90\%}
+```
 
 **Simulation Netlist**
 
-**Transient simulation script:** [View `day3_inv_trans.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/design/day3_inv_trans.spice)
+**Transient simulation script:** [`day3_inv_trans.spice`](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/design/day3_inv_trans.spice)
 
 **Transient Waveforms**
 
