@@ -55,32 +55,31 @@ spice file: [`inv_supply_variation.spice`](https://github.com/Indhumuraliraj/CMO
 
 ![VTC at different supply voltages](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%205/images/day5_supply%20voltage.png)
 
-*Curve legend: dc1 = 1.8 V, dc2 = 1.6 V, dc3 = 1.4 V, dc4 = 1.2 V, dc5 = 1.0 V, dc6 = 0.8 V, dc7 = 0.6 V. The blue diagonal is Vin = Vout, so each curve crosses it at its V_M. Gain is calculated from two points selected on each curve in ngspice.*
+*Curve legend: dc1 = 1.80 V, dc2 = 1.55 V, dc3 = 1.30 V, dc4 = 1.05 V, dc5 = 0.8 V. The blue diagonal is Vin = Vout, so each curve crosses it at its V_M. Gain is calculated from two points selected on each curve in ngspice.*
 
 | V_DD (V) | Switching threshold V_M (V) |  Gain | Energy, 50 fF (fJ) |
 |---|---|---|---|
-| 1.8 | 0.88 | 6.99 | 81 |
-| 1.6 | 0.79 | 8.34 | 64 |
-| 1.4 | 0.70 | 8.55 | 49 |
-| 1.2 | 0.61 | 9.40 | 36 |
-| 1.0 | 0.53 | 9.36 | 25 |
-| 0.8 | 0.46 | 9.41 | 16 |
-| 0.6 | 0.38 | 9.70 | 9 |
+| 1.80 | 0.88 | 5.40 | 81 |
+| 1.55 | 0.77 | 6.97 | 60 |
+| 1.30 | 0.65 | 8.00 | 42 |
+| 1.05 | 0.55 | 8.03 | 27 |
+| 0.80 | 0.45 | 8.13 | 16 |
+
 
 
 ### Observations
 - The inverter still has a full-swing, sharp VTC at every supply value.
 - In the lower voltage supply 
-     1. The voltage gain is calculated from the slope of the inverter transition region, `|Av| = |ΔVout/ΔVin|`. Comparing the gains (9.70 at 0.6 V and 6.99 at 1.8 V), the 0.6 V case gives **about 39% higher gain**.
-     2. The energy figures follow directly from `E ∝ V_DD²`. The lab case gives (0.6/1.8)² = 11%, which is **89% less**.
+     1. The voltage gain is calculated from the slope of the inverter transition region, `|Av| = |ΔVout/ΔVin|`. Comparing the gains (8.13 at 0.8 V and 5.40 at 1.8 V), the lower supply 0.8 V case gives **about 50.56% higher gain**.
+     2. The lower supply the energy stored in capacitor is **80.25% less** than the higher supply.
 
 
 ### 2.1 Advantages in lower voltage supply: gain and energy
 
-| Advantage | This lab (1.8 V → 0.6 V) |
+| Advantage | This lab (1.8 V → 0.8 V) |
 |---|---|
-| Energy | 89% less (81 fJ → 9 fJ) - low energy |
-| Gain  | About 39% higher (6.99 → 9.70) - high gain |
+| Energy | 80.25% less (81 fJ → 16 fJ) - low energy |
+| Gain  | About 50.56% higher (5.40 → 8.13) - high gain |
 
 
 ----
