@@ -23,14 +23,14 @@ Vin in 0 1.8V
 let powersupply = 1.8
 alter Vdd = powersupply
 	let voltagesupplyvariation = 0
-	dowhile voltagesupplyvariation < 7
+	dowhile voltagesupplyvariation < 5
 	dc Vin 0 1.8 0.01
-	let powersupply = powersupply - 0.2
+	let powersupply = powersupply - 0.25
 	alter Vdd = powersupply
 	let voltagesupplyvariation = voltagesupplyvariation + 1
       end
  
-plot dc1.out in vs in dc2.out in vs in dc3.out in vs in dc4.out in vs in dc5.out in vs in dc6.out in vs in dc7.out in vs in  xlabel "input voltage(V)" ylabel "output voltage(V)" title "Inveter dc characteristics as a function of supply voltage"
+plot dc1.out in vs in dc2.out in vs in dc3.out in vs in dc4.out in vs in dc5.out in vs in xlabel "input voltage(V)" ylabel "output voltage(V)" title "Inveter dc characteristics as a function of supply voltage"
 
 .endc
 
