@@ -13,10 +13,8 @@
 5. [Practical VTC and Logic Regions](#5-practical-vtc-and-logic-regions)
 6. [Noise Margin Equations](#6-noise-margin-equations)
 7. [Simulation Cases and Transistor Sizing](#7-simulation-cases-and-transistor-sizing)
-8. [Noise Margin and Characterization Summary](#8-noise-margin-and-characterization-summary)
-9. [Lab Work – Five Simulation Plots and Observations](#9-lab-work--five-simulation-plots-and-observations)
-10. [Comparison and Key Observations](#10-comparison-and-key-observations)
-11. [Conclusion](#11-conclusion)
+8. [Lab Work – Five Simulation Plots and Observations](#8-lab-work--five-simulation-plots-and-observations)
+9. [Conclusion](#9-conclusion)
 
 
 ---
@@ -390,67 +388,9 @@ This case evaluates whether further increasing PMOS width provides a meaningful 
 
 ---
 
-## 8. Noise Margin and Characterization Summary
 
-The following table summarises the supplied DC and transient simulation measurements for all five configurations.
 
-### 8.1 Characterization Results
-
-| Run | $W_n/L_n$ (µm) | $W_p/L_p$ (µm) | $t_r$ (ns) | $t_f$ (ns) | $V_M$ (V) | $V_{OL}$ (V) | $V_{OH}$ (V) | $V_{IL}$ (V) | $V_{IH}$ (V) | $NM_L$ (V) | $NM_H$ (V) |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **1** | 0.84/0.15 | 0.84/0.15 | 0.335 | 0.142 | 0.84 | 0.05 | 1.75 | 0.69 | 1.07 | 0.64 | 0.68 |
-| **2** | 0.36/0.15 | 0.72/0.15 | 0.268 | 0.282 | 0.86 | 0.06 | 1.74 | 0.73 | 1.04 | 0.67 | 0.70 |
-| **3** | 0.36/0.15 | 1.08/0.15 | 0.263 | 0.288 | 0.90 | 0.07 | 1.73 | 0.78 | 1.00 | 0.71 | 0.73 |
-| **4** | 0.36/0.15 | 1.44/0.15 | 0.203 | 0.286 | 0.89 | 0.08 | 1.72 | 0.79 | 0.94 | 0.71 | 0.78 |
-| **5** | 0.36/0.15 | 1.80/0.15 | 0.161 | 0.136 | 0.90 | 0.08 | 1.72 | 0.78 | 0.94 | 0.70 | 0.78 |
-
-### 8.2 Noise Margin Calculation – Run 1
-
-For Run 1:
-
-$
-NM_L=V_{IL}-V_{OL}
-$
-
-$
-NM_L=0.69-0.05
-$
-
-$
-\boxed{NM_L=0.64\text{ V}}
-$
-
-Similarly:
-
-$
-NM_H=V_{OH}-V_{IH}
-$
-
-$
-NM_H=1.75-1.07
-$
-
-$
-\boxed{NM_H=0.68\text{ V}}
-$
-
-The same equations are applied to all five simulation cases.
-
-### 8.3 Noise Margin Comparison
-
-| Run | NML (V) | NMH (V) | Observation |
-|:---:|---:|---:|---|
-| 1 | 0.64 | 0.68 | Lowest NML among the five cases. |
-| 2 | 0.67 | 0.70 | Both noise margins improve compared with Run 1. |
-| 3 | 0.71 | 0.73 | Higher and relatively balanced noise margins. |
-| 4 | 0.71 | 0.78 | Highest NMH, with NML tied for the highest value. |
-| 5 | 0.70 | 0.78 | NMH remains high, while NML decreases slightly. |
-
-The measured noise margins range from 0.64 V to 0.78 V. Relative to the 1.8 V supply, this corresponds to approximately 35.6% to 43.3% of $V_{DD}$.
-
----
-
-## 9. Lab Work – Five Simulation Plots and Observations
+## 8. Lab Work – Five Simulation Plots and Observations
 
 Five VTC plots are used to compare the inverter response for different transistor-sizing configurations.
 
@@ -500,66 +440,28 @@ The switching threshold is 0.89 V. NMH reaches 0.78 V, the highest value among t
 
 The switching threshold remains close to 0.90 V. NMH remains at 0.78 V, while NML decreases slightly to 0.70 V. Further increasing PMOS width does not improve both noise margins.
 
----
 
-## 10. Comparison and Key Observations
 
-### 10.1 Effect of PMOS Width
+### 8.1 Characterization Results
 
-Increasing PMOS width changes the relative pull-up and pull-down strengths of the inverter.
 
-- Run 1 uses equal NMOS and PMOS widths.
-- Runs 2–5 use a fixed NMOS width of 0.36 µm and progressively increase PMOS width.
-- The switching threshold moves from 0.84 V in Run 1 to approximately 0.90 V in Runs 3 and 5.
-- The noise margins generally improve as PMOS width increases, although NML does not increase continuously.
 
-### 10.2 Noise Immunity
+The following table summarises the supplied DC and transient simulation measurements for all five configurations.
 
-The measured noise margins are between 0.64 V and 0.78 V.
+| Run | $W_n/L_n$ (µm) | $W_p/L_p$ (µm) |  $V_M$ (V) | $V_{OL}$ (V) | $V_{OH}$ (V) | $V_{IL}$ (V) | $V_{IH}$ (V) | $NM_L$ (V) | $NM_H$ (V) |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **1** | 0.84/0.15 | 0.84/0.15 |  0.84 | 0.05 | 1.75 | 0.69 | 1.07 | 0.64 | 0.68 |
+| **2** | 0.36/0.15 | 0.72/0.15 |  0.86 | 0.06 | 1.74 | 0.73 | 1.04 | 0.67 | 0.70 |
+| **3** | 0.36/0.15 | 1.08/0.15 |  0.90 | 0.07 | 1.73 | 0.78 | 1.00 | 0.71 | 0.73 |
+| **4** | 0.36/0.15 | 1.44/0.15 |  0.89 | 0.08 | 1.72 | 0.79 | 0.94 | 0.71 | 0.78 |
+| **5** | 0.36/0.15 | 1.80/0.15 |  0.90 | 0.08 | 1.72 | 0.78 | 0.94 | 0.70 | 0.78 |
 
-- Run 4 and Run 5 achieve the highest NMH of 0.78 V.
-- Run 3 and Run 4 achieve the highest NML of 0.71 V.
-- Run 4 provides NML = 0.71 V and NMH = 0.78 V.
-
-Considering the balance between the two measured noise margins, Run 4 provides the strongest overall result among these five configurations.
-
-### 10.3 Transient Response
-
-Rise time and fall time indicate how quickly the output changes between logic levels.
-
-- **Rise time ($t_r$):** output transition from LOW to HIGH.
-- **Fall time ($t_f$):** output transition from HIGH to LOW.
-
-The supplied measurements show that Run 5 has the shortest rise time (0.161 ns) and fall time (0.136 ns).
-
-Transient performance should be considered separately from noise margin. The configuration with the shortest transition times is not necessarily the configuration with the best noise margins.
-
-### 10.4 Overall Comparison
-
-| Parameter | Best measured run | Value |
-|---|---|---:|
-| Highest NML | Runs 3 and 4 | 0.71 V |
-| Highest NMH | Runs 4 and 5 | 0.78 V |
-| Shortest rise time | Run 5 | 0.161 ns |
-| Shortest fall time | Run 5 | 0.136 ns |
-| Switching threshold equal to 0.90 V | Runs 3 and 5 | 0.90 V |
-| Best balance of NML and NMH | Run 4 | 0.71 V / 0.78 V |
-
-### 10.5 Design Insight
-
-Increasing PMOS width does not guarantee continuous improvement in every performance parameter.
-
-Run 4 and Run 5 have the same NMH of 0.78 V. Their NML values are also close, at 0.71 V and 0.70 V.
-
-This indicates that increasing PMOS width from 1.44 µm to 1.80 µm provides very little additional noise-margin benefit under the tested conditions.
-
-A wider PMOS can also increase device area and input/parasitic capacitance. This can affect dynamic power and the loading seen by the previous stage.
-
-Therefore, transistor sizing should be selected by considering noise margin, switching speed, power, and area together.
+**observation**
+The simulation results show that increasing the PMOS width does not significantly affect the basic CMOS inverter functionality. In all five configurations, the inverter maintains its fundamental operation: producing a HIGH output for a LOW input and a LOW output for a HIGH input.
 
 ---
 
-## 11. Conclusion
+## 9. Conclusion
 
 Noise margin is an important measure of the robustness and reliability of CMOS digital circuits. It determines how much unwanted electrical noise a logic signal can tolerate without causing an incorrect logic interpretation.
 
