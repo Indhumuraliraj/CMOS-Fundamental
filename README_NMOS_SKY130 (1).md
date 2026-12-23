@@ -21,8 +21,7 @@
    - [3.3 SPICE netlist and command explanation](#33-spice-netlist-and-command-explanation)
    - [3.4 Running the simulation](#34-running-the-simulation)
    - [3.5 Understanding the ID–VDS graph](#35-understanding-the-idvds-graph)
-   - [3.6 Long-channel and short-channel behaviour](#36-long-channel-and-short-channel-behaviour)
-   - [3.7 Important SPICE commands](#37-important-spice-commands)
+   - [3.6 Important SPICE commands](#37-important-spice-commands)
 4. [Conclusion](#4-conclusion)
 
 
@@ -99,7 +98,23 @@ An NMOS is commonly fabricated using:
 
 The gate is insulated from the channel by the oxide. Therefore, ideally, the gate draws negligible DC current, while the electric field produced by the gate voltage controls the channel charge.
 
+---
+
+
 ## 2.1 NMOS structure and four terminals
+
+### NMOS cross-section view
+
+![image]()
+
+**Structure explanation**
+
+1. **P-type substrate:** The base semiconductor region. Holes are its majority carriers.
+2. **N+ source and drain:** Heavily doped regions that provide low-resistance contacts for electrons.
+3. **Gate oxide:** A thin insulating layer, typically silicon dioxide or a suitable gate dielectric.
+4. **Gate electrode:** Poly-Si or metal placed above the oxide. Its voltage controls the surface electric field.
+5. **Isolation region:** Separates neighbouring devices electrically.
+6. **Body contact:** Provides an electrical connection to the substrate.
 
 An NMOS is a **four-terminal device**.
 
@@ -110,29 +125,8 @@ An NMOS is a **four-terminal device**.
 | Source | S | Terminal through which electrons enter the channel |
 | Body/Bulk | B | P-type substrate terminal; influences threshold voltage |
 
-### Simplified NMOS cross-section
 
-![image}()
-**Structure explanation**
-
-1. **P-type substrate:** The base semiconductor region. Holes are its majority carriers.
-2. **N+ source and drain:** Heavily doped regions that provide low-resistance contacts for electrons.
-3. **Gate oxide:** A thin insulating layer, typically silicon dioxide or a suitable gate dielectric.
-4. **Gate electrode:** Poly-Si or metal placed above the oxide. Its voltage controls the surface electric field.
-5. **Isolation region:** Separates neighbouring devices electrically.
-6. **Body contact:** Provides an electrical connection to the substrate.
-
-### NMOS symbol and terminal order
-
-The four terminals are Gate, Drain, Source and Body. In a SPICE MOSFET instance, the node order is:
-
-```text
-Mname  Drain  Gate  Source  Bulk  ModelName  W=...  L=...
-```
-
-This is **D-G-S-B**, not the order in which the terminals happen to be drawn in a particular symbol.
-
-For a conventional NMOS with the body connected to ground, the body is often tied to the source when the source is also at ground. The body connection must still be specified in the netlist.
+---
 
 ## 2.2 Threshold voltage and cut-off region
 
@@ -185,8 +179,9 @@ The gate voltage at which strong inversion is conventionally defined is the thre
 
 For the ideal long-channel enhancement-mode NMOS:
 
+
 $$
-\boxed{V_{GS}<V_T}
+{V_{GS} < V_T}
 $$
 
 The transistor is in cut-off.
@@ -213,6 +208,8 @@ Forming an inversion channel does not by itself guarantee drain current. A drain
 
 If $V_{GS}>V_T$ but $V_{DS}=0$, a channel exists but the ideal DC drain current is zero because there is no longitudinal electric field.
 
+----
+
 ## 2.3 Body effect: two body-bias cases
 
 The body terminal influences the threshold voltage. This phenomenon is called the **body effect** or **substrate-bias effect**.
@@ -233,6 +230,8 @@ For a conventional NMOS body-effect discussion, the body is at a lower or equal 
 
 ### Case 1: $V_{SB}=0$ V
 
+![image]()
+
 When source and body are at the same potential:
 
 $$
@@ -250,6 +249,7 @@ $$
 Here, $V_{T0}$ is the threshold voltage when source and body are at the same potential.
 
 ### Case 2: $V_{SB}>0$ V
+![image]()
 
 When the source is at a higher potential than the body:
 
@@ -326,7 +326,11 @@ where $\varepsilon_{ox}$ is oxide permittivity and $t_{ox}$ is oxide thickness.
 
 **Voltage notation warning:** Some notes use $V_{BS}$, while the standard body-effect equation above uses $V_{SB}$. If $V_{BS}=V_B-V_S$ is defined, then a positive $V_{SB}$ corresponds to a negative $V_{BS}$. Always state the voltage reference before assigning a sign.
 
-## 2.4 Linear (triode/resistive) region
+---
+
+## 2.4 Linear (resistive) region
+
+![image]()
 
 When the gate-to-source voltage exceeds the threshold voltage, an inversion channel forms.
 
@@ -602,7 +606,10 @@ $$
 
 A numerical current cannot be calculated without a numerical value for $\beta_n$, which depends on mobility, oxide capacitance and device dimensions.
 
+---
+
 ## 2.6 Saturation region and pinch-off
+![image]()
 
 As $V_{DS}$ increases, the channel potential near the drain also increases.
 
@@ -637,6 +644,7 @@ This is the **onset of pinch-off** and the boundary between the linear and satur
 ### What is pinch-off?
 
 Pinch-off is the condition in which the inversion channel becomes very thin and approaches zero charge at the drain end.
+![image]()
 
 When $V_{DS}$ increases beyond the pinch-off voltage:
 
@@ -655,6 +663,7 @@ $$
 $$
 
 The NMOS is in saturation when it is ON and the drain voltage is sufficiently high to reach pinch-off.
+---
 
 ## 2.7 Saturation drain-current derivation
 
@@ -761,16 +770,8 @@ For an enhancement-mode NMOS with positive $V_{DS}$:
 | Linear / triode | $V_{GS}\geq V_T,\ 0\leq V_{DS}<V_{OV}$ | $\beta_n[V_{OV}V_{DS}-V_{DS}^2/2]$ |
 | Saturation | $V_{GS}\geq V_T,\ V_{DS}\geq V_{OV}$ | $\frac{1}{2}\beta_n V_{OV}^2$ |
 
-### Conceptual $I_D$-versus-$V_{DS}$ characteristic
 
- VGS3 > VGS2 > VGS1 > VT
-```
 
-- Below threshold, the ideal device is in cut-off.
-- In the linear region, drain current rises as $V_{DS}$ increases.
-- At $V_{DS}=V_{GS}-V_T$, the device reaches the saturation boundary.
-- In saturation, the ideal current is nearly constant.
-- Practical current can increase slightly due to channel-length modulation and other short-channel effects.
 
 ---
 
@@ -822,33 +823,7 @@ The following is a basic example netlist for an NMOS DC-characterisation experim
 
 ### Example: NMOS $I_D$-$V_{DS}$ netlist
 
-```spice
-* NMOS ID-VDS Characterisation using SKY130
-
-* Temperature
-.temp 27
-
-* Include SKY130 model library
-.lib "path/to/sky130.lib.spice" tt
-
-* Drain voltage source
-VDS drain 0 0
-
-* Gate voltage source
-VGS gate 0 1.0
-
-* NMOS instance: Drain Gate Source Bulk Model
-XM1 drain gate 0 0 sky130_fd_pr__nfet_01v8 W=5 L=2
-
-* DC sweep: sweep drain voltage, then gate voltage
-.control
-    set noaskquit
-    dc VDS 0 1.8 0.01 VGS 0.5 1.8 0.2
-    plot -i(VDS)
-.endc
-
-.end
-```
+![image]()
 
 This is an illustrative netlist. Confirm the model's supported geometry and the exact library include path before running it.
 
@@ -858,14 +833,14 @@ This is an illustrative netlist. Confirm the model's supported geometry and the 
 |---|---|
 | `* ...` | A line beginning with `*` is a comment. It is ignored by SPICE. |
 | `.temp 27` | Sets the simulation temperature to 27 °C. |
-| `.lib "..." tt` | Loads the SKY130 model library and selects the typical corner. |
-| `VDS drain 0 0` | Defines the drain voltage source between the drain node and ground. |
-| `VGS gate 0 1.0` | Defines the gate voltage source between the gate node and ground. |
-| `XM1 ...` | Instantiates the NMOS subcircuit/model. |
+| `.lib "sky130.lib.spice" tt` | Loads the SKY130 model library and selects the typical corner. |
+| `XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8` | Instantiates the NMOS subcircuit/model. |
 | `W=5 L=2` | Sets transistor width and length. Check the PDK's model conventions and supported dimensions. |
+| `Vdd vdd 0 1.8V` | Defines the drain voltage source between the drain node and ground. |
+| `VGS in 0 1.8V` | Defines the gate voltage source between the gate node and ground. |
 | `.control` | Begins the ngspice control-command block. |
-| `dc ...` | Performs a DC sweep. |
-| `plot -i(VDS)` | Plots current with the sign reversed to show positive NMOS drain-current magnitude for this source orientation. |
+| `dc Vdd 0 1.8 0.1 Vin 0 1.8 0.2` | Performs a DC sweep. |
+| `setplot dc1 (plot -i(VDS))` | Plots current with the sign reversed to show positive NMOS drain-current magnitude for this source orientation. |
 | `.endc` | Ends the control block. |
 | `.end` | Ends the SPICE netlist. |
 
@@ -880,13 +855,13 @@ XM1 D G S B MODEL W=... L=...
 In the example:
 
 ```spice
-XM1 drain gate 0 0 sky130_fd_pr__nfet_01v8 W=5 L=2
+XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8 W=5 L=2
 ```
 
-- Drain = `drain`
-- Gate = `gate`
+- Drain = `Vdd`
+- Gate = `n1`
 - Source = `0`
-- Bulk = `0`
+- Body = `0`
 
 The source and body are grounded. The drain voltage is swept and the gate voltage is stepped.
 
@@ -903,15 +878,10 @@ plot -i(VDS)
 is used in this particular circuit to display a positive drain-current magnitude.
 
 The current sign depends on the source orientation and node connections. Always verify the reference direction before interpreting a plotted current.
+---
 
 ## 3.4 Running the simulation
 
-Install ngspice using the package manager if it is not already installed:
-
-```bash
-sudo apt update
-sudo apt install ngspice
-```
 
 Save the netlist as:
 
@@ -927,7 +897,6 @@ ngspice nmos_id_vds.spice
 
 For an interactive ngspice session, the `.control` block runs the DC sweep and opens the plot.
 
-For a batch run, use a netlist designed to write its data to a file, or use ngspice batch options and the appropriate `wrdata` command.
 
 ### What the simulation does
 
@@ -940,19 +909,11 @@ For a batch run, use a netlist designed to write its data to a file, or use ngsp
 7. Calculates the current through the drain supply.
 8. Plots the drain-current magnitude against drain voltage.
 
-### Example values from the project notes and reference experiments
-
-| Experiment | Width $W$ | Length $L$ | $W/L$ |
-|---|---:|---:|---:|
-| Long-channel example | $5\,\mu m$ | $2\,\mu m$ | 2.5 |
-| SKY130 geometry example | $0.375\,\mu m$ | $0.25\,\mu m$ | 1.5 |
-| Larger geometry comparison | $1.8\,\mu m$ | $1.2\,\mu m$ | 1.5 |
-
-The last two examples have the same nominal $W/L$, but their simulated currents need not be identical. Short-channel effects, geometry-dependent model parameters and other non-idealities can cause differences.
-
-The values above are experiment references, not a claim that every geometry is supported by every SKY130 model release. Check the installed PDK before using them.
+---
 
 ## 3.5 Understanding the ID–VDS graph
+
+![image]()
 
 The graph plots:
 
@@ -1017,85 +978,11 @@ Increasing $V_{GS}$:
 
 Therefore, the curve for a higher gate voltage lies above the curve for a lower gate voltage.
 
-### Reading the region boundary
+---
 
-The approximate transition point for each gate-voltage curve is:
 
-$$
-\boxed{V_{DS,sat}=V_{GS}-V_T}
-$$
 
-For example, if:
-
-$$
-V_T=0.45\,V,\quad V_{GS}=1.0\,V
-$$
-
-then:
-
-$$
-V_{DS,sat}=1.0-0.45=0.55\,V
-$$
-
-- Below approximately 0.55 V: linear region.
-- At approximately 0.55 V: saturation boundary.
-- Above approximately 0.55 V: saturation region.
-
-This boundary is based on the ideal long-channel model. The actual SKY130 compact-model curve may transition gradually and need not have a perfectly sharp corner.
-
-## 3.6 Long-channel and short-channel behaviour
-
-The project reference also compares long-channel and short-channel MOSFET behaviour.
-
-### Long-channel device
-
-For a long-channel device, the classical square-law model is a useful first-order approximation.
-
-In saturation:
-
-$$
-I_D\propto(V_{GS}-V_T)^2
-$$
-
-The drain current therefore has an approximately quadratic dependence on gate overdrive.
-
-### Short-channel device
-
-In a short-channel device, the electric field can become very high.
-
-At low electric fields:
-
-$$
-v_n=\mu_n E
-$$
-
-Carrier velocity increases approximately linearly with electric field.
-
-At high electric fields, carrier velocity approaches a maximum value called **saturation velocity**.
-
-This is known as **velocity saturation**.
-
-Consequences include:
-
-- Drain current no longer follows the ideal square-law relationship.
-- The current may increase more nearly linearly with gate overdrive over a range of operation.
-- The device can enter saturation earlier than predicted by the ideal long-channel model.
-- The simple long-channel equations become less accurate.
-
-### Geometry comparison from the reference experiment
-
-The reference material compares:
-
-- $W=5\,\mu m,\ L=2\,\mu m$
-- $W=0.375\,\mu m,\ L=0.25\,\mu m$
-
-It also includes a comparison using:
-
-- $W=1.8\,\mu m,\ L=1.2\,\mu m$
-
-The two latter examples have the same nominal $W/L=1.5$. However, identical $W/L$ does not guarantee identical current in a real compact model because absolute dimensions influence short-channel and geometry-dependent effects.
-
-## 3.7 Important SPICE commands
+## 3.6 Important SPICE commands
 
 | Command | Purpose |
 |---|---|
@@ -1112,41 +999,6 @@ The two latter examples have the same nominal $W/L=1.5$. However, identical $W/L
 | `.endc` | Ends the control block |
 | `.end` | Ends the netlist |
 
-### Example: Operating-point analysis
-
-```spice
-.op
-```
-
-This calculates the DC operating point of the circuit for the specified source values.
-
-### Example: DC sweep
-
-```spice
-.dc VDS 0 1.8 0.01
-```
-
-This sweeps the voltage source `VDS` from 0 V to 1.8 V in steps of 0.01 V.
-
-### Example: Nested DC sweep
-
-```spice
-.dc VDS 0 1.8 0.01 VGS 0.5 1.8 0.2
-```
-
-This performs a drain-voltage sweep for each gate-voltage step.
-
-- Inner sweep: `VDS` from 0 V to 1.8 V.
-- Outer sweep: `VGS` from 0.5 V to 1.8 V.
-- Gate-voltage increment: 0.2 V.
-
-### Example: Model-library selection
-
-```spice
-.lib "path/to/sky130.lib.spice" tt
-```
-
-The `tt` keyword selects the typical process corner in the model library. The exact available corner names should be checked in the installed library.
 
 ---
 
