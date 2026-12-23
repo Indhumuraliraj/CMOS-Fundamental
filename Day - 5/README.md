@@ -17,7 +17,7 @@
 ### Objective
 A CMOS inverter is **robust** if it still behaves as an inverter when conditions are not ideal. A circuit that works only at its nominal supply voltage and with perfectly fabricated transistors is not useful in practice. This Day 5 lab tests the SKY130 CMOS inverter against three kinds of non-ideal behavior:
 
-1. **Supply voltage:** what happens to gain, energy and delay when V_DD is lowered from 1.8 V to 0.6 V.
+1. **Supply voltage:** what happens to gain, energy and delay when V_DD is lowered from 1.8 V to 0.8 V.
 2. **Fabrication variation:** how etching (W and L) and oxidation (t_ox) change the transistor.
 3. **Transistor strength:** how a strong or weak PMOS or NMOS moves the switching threshold V_M and the noise margins.
 
