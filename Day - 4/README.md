@@ -1,4 +1,4 @@
-# CMOS Inverter Characterization and Noise Margin Analysis (`sky130A` @ \(V_{DD}=1.8\text{ V}\))
+# CMOS Inverter Robustness - Noise Margin 
 
 
 
