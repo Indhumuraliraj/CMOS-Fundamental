@@ -28,7 +28,7 @@
 
 This repo records my study of the **NMOS transistor** and a **SPICE simulation** of I<sub>D</sub> vs V<sub>DS</sub>.
 
-### What is circuit design?
+What is circuit design?
 Circuit design means connecting building blocks such as gates and flip-flops in a particular way to perform a function. Every one of these blocks is made of **CMOS transistors**, so the speed of a chip depends on how its transistors behave.
 
 CMOS (Complementary Metal-Oxide-Semiconductor) technology is the
@@ -53,7 +53,7 @@ because transistor characteristics directly influence:
 -   Static and dynamic behaviour of digital circuits.
 
 
-## What is SPICE?
+What is SPICE?
 SPICE is a circuit simulation engine that uses predefined device models. It needs two inputs:
 
 - **Model file:** constant parameters of the fabrication process, such as V<sub>T0</sub>, γ and mobility.
@@ -62,7 +62,7 @@ SPICE is a circuit simulation engine that uses predefined device models. It need
 It produces current and voltage **waveforms**. Delay measured from these waveforms fills an accurate **delay table**.
 
 
-## Objectives
+Objectives
 
 1.  Understand the physical structure and working principle of an NMOS
     transistor.
