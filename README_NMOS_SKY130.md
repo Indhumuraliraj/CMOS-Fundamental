@@ -796,7 +796,7 @@ The analytical equations help us understand ideal MOSFET behaviour. However, rea
 
 SPICE uses compact transistor models to calculate circuit behaviour while accounting for many of these effects.
 
-For this project, the aim is to sweep the drain voltage for different gate voltages and observe the NMOS \(I_D\)-versus-\(V_{DS}\) characteristics.
+For this repo, the aim is to sweep the drain voltage for different gate voltages and observe the NMOS \(I_D\)-versus-\(V_{DS}\) characteristics.
 
 ## 3.2 Tools and model files
 
@@ -828,33 +828,7 @@ The following is a basic example netlist for an NMOS DC-characterisation experim
 
 ### Example: NMOS \(I_D\)-\(V_{DS}\) netlist
 
-```spice
-* NMOS ID-VDS Characterisation using SKY130
-
-* Temperature
-.temp 27
-
-* Include SKY130 model library
-.lib "path/to/sky130.lib.spice" tt
-
-* Drain voltage source
-VDS drain 0 0
-
-* Gate voltage source
-VGS gate 0 1.0
-
-* NMOS instance: Drain Gate Source Bulk Model
-XM1 drain gate 0 0 sky130_fd_pr__nfet_01v8 W=5 L=2
-
-* DC sweep: sweep drain voltage, then gate voltage
-.control
-    set noaskquit
-    dc VDS 0 1.8 0.01 VGS 0.5 1.8 0.2
-    plot -i(VDS)
-.endc
-
-.end
-```
+![image]()
 
 This is an illustrative netlist. Confirm the model's supported geometry and the exact library include path before running it.
 
@@ -912,13 +886,6 @@ The current sign depends on the source orientation and node connections. Always 
 
 ## 3.4 Running the simulation
 
-Install ngspice using the package manager if it is not already installed:
-
-```bash
-sudo apt update
-sudo apt install ngspice
-```
-
 Save the netlist as:
 
 ```text
@@ -946,19 +913,9 @@ For a batch run, use a netlist designed to write its data to a file, or use ngsp
 7. Calculates the current through the drain supply.
 8. Plots the drain-current magnitude against drain voltage.
 
-### Example values from the project notes and reference experiments
-
-| Experiment | Width \(W\) | Length \(L\) | \(W/L\) |
-|---|---:|---:|---:|
-| Long-channel example | \(5\,\mu m\) | \(2\,\mu m\) | 2.5 |
-| SKY130 geometry example | \(0.375\,\mu m\) | \(0.25\,\mu m\) | 1.5 |
-| Larger geometry comparison | \(1.8\,\mu m\) | \(1.2\,\mu m\) | 1.5 |
-
-The last two examples have the same nominal \(W/L\), but their simulated currents need not be identical. Short-channel effects, geometry-dependent model parameters and other non-idealities can cause differences.
-
-The values above are experiment references, not a claim that every geometry is supported by every SKY130 model release. Check the installed PDK before using them.
-
 ## 3.5 Understanding the ID–VDS graph
+
+![image]()
 
 The graph plots:
 
@@ -1049,59 +1006,7 @@ V_{DS,sat}=1.0-0.45=0.55\,V
 
 This boundary is based on the ideal long-channel model. The actual SKY130 compact-model curve may transition gradually and need not have a perfectly sharp corner.
 
-## 3.6 Long-channel and short-channel behaviour
-
-The project reference also compares long-channel and short-channel MOSFET behaviour.
-
-### Long-channel device
-
-For a long-channel device, the classical square-law model is a useful first-order approximation.
-
-In saturation:
-
-\[
-I_D\propto(V_{GS}-V_T)^2
-\]
-
-The drain current therefore has an approximately quadratic dependence on gate overdrive.
-
-### Short-channel device
-
-In a short-channel device, the electric field can become very high.
-
-At low electric fields:
-
-\[
-v_n=\mu_n E
-\]
-
-Carrier velocity increases approximately linearly with electric field.
-
-At high electric fields, carrier velocity approaches a maximum value called **saturation velocity**.
-
-This is known as **velocity saturation**.
-
-Consequences include:
-
-- Drain current no longer follows the ideal square-law relationship.
-- The current may increase more nearly linearly with gate overdrive over a range of operation.
-- The device can enter saturation earlier than predicted by the ideal long-channel model.
-- The simple long-channel equations become less accurate.
-
-### Geometry comparison from the reference experiment
-
-The reference material compares:
-
-- \(W=5\,\mu m,\ L=2\,\mu m\)
-- \(W=0.375\,\mu m,\ L=0.25\,\mu m\)
-
-It also includes a comparison using:
-
-- \(W=1.8\,\mu m,\ L=1.2\,\mu m\)
-
-The two latter examples have the same nominal \(W/L=1.5\). However, identical \(W/L\) does not guarantee identical current in a real compact model because absolute dimensions influence short-channel and geometry-dependent effects.
-
-## 3.7 Important SPICE commands
+## 3.6 Important SPICE commands
 
 | Command | Purpose |
 |---|---|
@@ -1118,43 +1023,6 @@ The two latter examples have the same nominal \(W/L=1.5\). However, identical \(
 | `.endc` | Ends the control block |
 | `.end` | Ends the netlist |
 
-### Example: Operating-point analysis
-
-```spice
-.op
-```
-
-This calculates the DC operating point of the circuit for the specified source values.
-
-### Example: DC sweep
-
-```spice
-.dc VDS 0 1.8 0.01
-```
-
-This sweeps the voltage source `VDS` from 0 V to 1.8 V in steps of 0.01 V.
-
-### Example: Nested DC sweep
-
-```spice
-.dc VDS 0 1.8 0.01 VGS 0.5 1.8 0.2
-```
-
-This performs a drain-voltage sweep for each gate-voltage step.
-
-- Inner sweep: `VDS` from 0 V to 1.8 V.
-- Outer sweep: `VGS` from 0.5 V to 1.8 V.
-- Gate-voltage increment: 0.2 V.
-
-### Example: Model-library selection
-
-```spice
-.lib "path/to/sky130.lib.spice" tt
-```
-
-The `tt` keyword selects the typical process corner in the model library. The exact available corner names should be checked in the installed library.
-
----
 
 
 ## 4. Conclusion
@@ -1171,10 +1039,6 @@ The `tt` keyword selects the typical process corner in the model library. The ex
 - The \(I_D\)–\(V_{DS}\) characteristics illustrate the transition between cut-off, linear and saturation regions.
 
 **Overall:** Understanding NMOS operation, threshold voltage, body effect and drain-current characteristics provides a strong foundation for CMOS circuit design and semiconductor device analysis.
-
-
-
-
 
 ---
 
