@@ -1,7 +1,5 @@
 # CMOS Circuit Design - Short-Channel Effects and CMOS Voltage Transfer Characteristics
 
-
-
 ## Contents
 
 1. [Introduction](#1-introduction)
@@ -13,12 +11,11 @@
 7. [Lab 2: Long-Channel vs Short-Channel CMOS Inverter](#7-lab-2-long-channel-vs-short-channel-cmos-inverter)
 8. [Conclusion](#8-conclusion)
 
-
 ---
 
 # 1. Introduction
 
-This repo the electrical characteristics of MOSFETs and CMOS inverters using the SKY130 Process Design Kit (PDK) and ngspice simulation.
+This repo studies the electrical characteristics of MOSFETs and CMOS inverters using the SKY130 Process Design Kit (PDK) and ngspice simulation.
 
 The main objective is to understand how reducing the MOSFET channel length affects drain current, carrier velocity, saturation behaviour and the voltage transfer characteristics of a CMOS inverter.
 
@@ -50,7 +47,6 @@ The repo is divided into two major parts.
 | Supply voltage | 1.8 V |
 | Temperature | 27 °C |
 | Analysis | DC simulation |
-
 
 The simulation netlists use SKY130 transistor models to analyse device characteristics and compare long-channel and short-channel behaviour.
 
@@ -126,7 +122,7 @@ The effective channel length decreases slightly, causing drain current to increa
 
 ## 3.1 What is Velocity Saturation?
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/voltage%20saturation.png)
+![Velocity Saturation](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/voltage%20saturation.png)
 
 Velocity saturation is a short-channel effect in which the velocity of charge carriers approaches a maximum value even when the electric field continues to increase.
 
@@ -358,14 +354,13 @@ $$
 Rearranging:
 
 $$
-I_Ddx=\mu_n C_{ox}W[V_{GT}-V]dV
+I_Ddx = \mu_n C_{ox}W[V_{GT}-V]dV
 $$
 
 Integrating from source to drain:
 
 $$
-I_D\int_0^L dx
-=
+I_D\int_0^L dx =
 \mu_n C_{ox}W
 \int_0^{V_{DS}}(V_{GT}-V)dV
 $$
@@ -414,7 +409,7 @@ V_{GT}V_{DS}
 }
 $$
 
-This is the long-channel linear-region drain-current equation, assuming \(V_{GS}>V_{TN}\) and \(0\leq V_{DS}<V_{GT}\).
+This is the long-channel linear-region drain-current equation, assuming \(V_{GS}>V_{TN}\) and \(V_{DS}<V_{GT}\).
 
 ## 4.3 Long-Channel MOSFET – Saturation Region
 
@@ -423,14 +418,13 @@ The long-channel MOSFET enters saturation when the channel is pinched off near t
 The ideal saturation condition is:
 
 $$
-V_{DS}=V_{GT}
+V_{DS} = V_{GT}
 $$
 
 Substituting this condition into the linear-region equation:
 
 $$
-I_{Dsat}
-=
+I_{Dsat} =
 k_n
 \left[
 V_{GT}^2-\frac{V_{GT}^2}{2}
@@ -449,7 +443,7 @@ Or:
 
 $$
 \boxed{
-I_{Dsat}=
+I_{Dsat} =
 \frac{1}{2}\mu_n C_{ox}\frac{W}{L}
 (V_{GS}-V_{TN})^2
 }
@@ -508,16 +502,14 @@ $$
 Multiplying both sides by the denominator:
 
 $$
-I_D\left[1+\frac{1}{E_c}\frac{dV}{dx}\right]
-=
+I_D\left[1+\frac{1}{E_c}\frac{dV}{dx}\right] =
 \mu_n WC_{ox}(V_{GT}-V)\frac{dV}{dx}
 $$
 
 Multiplying by \(dx\):
 
 $$
-I_Ddx+\frac{I_D}{E_c}dV
-=
+I_Ddx+\frac{I_D}{E_c}dV =
 \mu_n WC_{ox}(V_{GT}-V)dV
 $$
 
@@ -525,8 +517,7 @@ Integrating over the channel:
 
 $$
 I_D\int_0^L dx+
-\frac{I_D}{E_c}\int_0^{V_{DS}}dV
-=
+\frac{I_D}{E_c}\int_0^{V_{DS}}dV =
 \mu_n WC_{ox}
 \int_0^{V_{DS}}(V_{GT}-V)dV
 $$
@@ -534,8 +525,7 @@ $$
 Evaluating:
 
 $$
-I_DL+\frac{I_DV_{DS}}{E_c}
-=
+I_DL+\frac{I_DV_{DS}}{E_c} =
 \mu_n WC_{ox}
 \left[
 V_{GT}V_{DS}-\frac{V_{DS}^2}{2}
@@ -545,8 +535,7 @@ $$
 Taking \(I_D\) common:
 
 $$
-I_D\left(L+\frac{V_{DS}}{E_c}\right)
-=
+I_D\left(L+\frac{V_{DS}}{E_c}\right) =
 \mu_n WC_{ox}
 \left[
 V_{GT}V_{DS}-\frac{V_{DS}^2}{2}
@@ -557,7 +546,7 @@ Therefore:
 
 $$
 \boxed{
-I_D=
+I_D =
 \frac{
 \mu_n WC_{ox}
 \left[
@@ -630,8 +619,7 @@ V_{GT}V_{DSAT}-V_{DSAT}^2/2
 \right]
 }{
 L+V_{DSAT}/E_c
-}
-=
+}=
 \frac{\mu_n WC_{ox}E_c}{2}
 (V_{GT}-V_{DSAT})
 $$
@@ -643,35 +631,32 @@ $$
 V_{GT}V_{DSAT}-V_{DSAT}^2/2
 }{
 L+V_{DSAT}/E_c
-}
-=
+}=
 \frac{E_c}{2}(V_{GT}-V_{DSAT})
 $$
 
 Multiplying both sides by the denominator and simplifying:
 
 $$
-2V_{GT}V_{DSAT}-V_{DSAT}^2
-=
+2V_{GT}V_{DSAT}-V_{DSAT}^2=
 (V_{GT}-V_{DSAT})(E_cL+V_{DSAT})
 $$
 
 Expanding the right-hand side:
 
 $$
-2V_{GT}V_{DSAT}-V_{DSAT}^2
-=
-V_{GT}E_cL
--V_{DSAT}E_cL
-+V_{GT}V_{DSAT}
+\begin{aligned}
+2V_{GT}V_{DSAT}-V_{DSAT}^2={}&V_{GT}E_cL
+-V_{DSAT}E_cL\\
+&+V_{GT}V_{DSAT}
 -V_{DSAT}^2
+\end{aligned}
 $$
 
 Cancelling common terms:
 
 $$
-V_{GT}V_{DSAT}
-=
+V_{GT}V_{DSAT}=
 E_cLV_{GT}-E_cLV_{DSAT}
 $$
 
@@ -710,8 +695,7 @@ $$
 Then:
 
 $$
-V_{GT}-V_{DSAT}
-=
+V_{GT}-V_{DSAT} =
 V_{GT}-
 \frac{E_cLV_{GT}}{E_cL+V_{GT}}
 $$
@@ -719,8 +703,7 @@ $$
 Taking the common denominator:
 
 $$
-V_{GT}-V_{DSAT}
-=
+V_{GT}-V_{DSAT}=
 \frac{V_{GT}^2}{E_cL+V_{GT}}
 $$
 
@@ -830,15 +813,14 @@ The W/L ratios are approximately equal so that the effect of channel length can 
 
 ## 5.2 \(I_D\) vs \(V_{DS}\) Characteristics
 
-
 **Long-Channel and Short-Channel NMOS netlist**
 
-| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long%20-netlist%20vds.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds-netlist.png) |
+| ![Long-channel NMOS VDS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long%20-netlist%20vds.png) | ![Short-channel NMOS VDS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds-netlist.png) |
 |:--:|:--:|
 
 **Long-Channel and Short-Channel NMOS \(I_D\)-\(V_{DS}\) Plot**
 
-| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vds.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds.png) |
+| ![Long-channel NMOS VDS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vds.png) | ![Short-channel NMOS VDS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds.png) |
 |:--:|:--:|
 
 ### Observation
@@ -865,12 +847,12 @@ $$
 
 **Long-Channel and Short-Channel NMOS netlist**
 
-| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs-netlist.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs-netlist.png) |
+| ![Long-channel NMOS VGS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs-netlist.png) | ![Short-channel NMOS VGS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs-netlist.png) |
 |:--:|:--:|
 
 **Long-Channel and Short-Channel NMOS \(I_D\)-\(V_{GS}\) Plot**
 
-| ![NMOS Id-Vgs Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs.png)  | ![NMOS Id-Vgs Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs.png) |
+| ![Long-channel NMOS VGS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs.png) | ![Short-channel NMOS VGS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs.png) |
 |:--:|:--:|
 
 ### Simulation Results
@@ -993,7 +975,7 @@ $$
 
 #### Circuit Design
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/cmos-vtc.png)
+![CMOS Inverter Circuit](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/cmos-vtc.png)
 
 ## 6.2 What is Voltage Transfer Characteristic?
 
@@ -1011,105 +993,101 @@ The VTC helps us understand:
 - Voltage gain.
 - Switching behaviour.
 
-Step 0 – Define the Terminal Voltages
+### Step 0 – Define the Terminal Voltages
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%20%200.png)
+![Step 0 - Define the Terminal Voltages](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%20%200.png)
 
 Consider a CMOS inverter with:
 
-NMOS source connected to ground ((V_{SS}=0)).
+- NMOS source connected to ground (\(V_{SS}=0\)).
+- PMOS source connected to the supply voltage (\(V_{DD}\)).
+- Both gates connected to the input voltage (\(V_{in}\)).
+- Both drains connected to the output voltage (\(V_{out}\)).
 
-PMOS source connected to the supply voltage ((V_{DD})).
+**NMOS terminal voltages:**
 
-Both gates connected to the input voltage ((V_{in})).
-
-Both drains connected to the output voltage ((V_{out})).
-
-NMOS terminal voltages:
-
-[
+$$
 V_{GSN}=V_{in}-V_{SS}=V_{in}
-]
+$$
 
-[
+$$
 V_{DSN}=V_{out}-V_{SS}=V_{out}
-]
+$$
 
-PMOS terminal voltages:
+**PMOS terminal voltages:**
 
-[
+$$
 V_{GSP}=V_{in}-V_{DD}
-]
+$$
 
-[
+$$
 V_{DSP}=V_{out}-V_{DD}
-]
+$$
 
-Step 1 – Convert the PMOS Gate Voltage
+### Step 1 – Convert the PMOS Gate Voltage
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%201.png)
+![Step 1 - Convert the PMOS Gate Voltage](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%201.png)
 
 The PMOS gate-to-source voltage is negative with respect to its source. To express it using the common input-voltage reference, rewrite it as:
 
-[
+$$
 V_{SGP}=V_{DD}-V_{in}
-]
+$$
 
-This conversion maps the PMOS gate-voltage reference to the common input voltage ((V_{in})). It helps identify the PMOS output-characteristic curve corresponding to each input voltage.
+This conversion maps the PMOS gate-voltage reference to the common input voltage (\(V_{in}\)). It helps identify the PMOS output-characteristic curve corresponding to each input voltage.
 
-Step 2 – Convert the PMOS Drain Voltage
+### Step 2 – Convert the PMOS Drain Voltage
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%202.png)
+![Step 2 - Convert the PMOS Drain Voltage](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%202.png)
 
 The PMOS drain-to-source voltage is also negative. Convert it into the source-to-drain voltage:
 
-[
+$$
 V_{SDP}=V_{DD}-V_{out}
-]
+$$
 
-This transformation expresses the PMOS drain-voltage reference in terms of the common output voltage ((V_{out})).
+This transformation expresses the PMOS drain-voltage reference in terms of the common output voltage (\(V_{out}\)).
 
-Step 3 – Obtain the NMOS Characteristics
+### Step 3 – Obtain the NMOS Characteristics
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%203.png)
+![Step 3 - Obtain the NMOS Characteristics](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%203.png)
 
 The NMOS source is connected to ground. Therefore, its gate and drain voltages are already expressed using the common input and output references:
 
-[
+$$
 V_{GSN}=V_{in}
-]
+$$
 
-[
+$$
 V_{DSN}=V_{out}
-]
+$$
 
 Hence, the NMOS output characteristics can be used directly without any voltage-reference conversion.
 
-Step 4 – Combine the NMOS and PMOS Characteristics
+### Step 4 – Combine the NMOS and PMOS Characteristics
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%204.png)
+![Step 4 - Combine the NMOS and PMOS Characteristics](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%204.png)
 
 After converting the PMOS voltage references, both transistor characteristics can be compared using the same input and output voltage references.
 
 For each fixed input voltage, the current flowing through the NMOS and PMOS must be equal in magnitude under DC conditions:
 
-[
+$$
 I_{DN}=|I_{DP}|
-]
+$$
 
 The intersection of the NMOS and PMOS output-characteristic curves gives the operating output voltage for that particular input voltage.
 
-Step 5 – Form the CMOS VTC
+### Step 5 – Form the CMOS VTC
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%205.png)
+![Step 5 - Form the CMOS VTC](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%205.png)
 
 Repeat the intersection process for different input voltages and record the corresponding output voltage.
 
 Plot the recorded values using:
 
-X-axis: Input voltage ((V_{in}))
-
-Y-axis: Output voltage ((V_{out}))
+- **X-axis:** Input voltage (\(V_{in}\))
+- **Y-axis:** Output voltage (\(V_{out}\))
 
 The resulting curve represents the CMOS inverter Voltage Transfer Characteristic (VTC).
 
@@ -1183,16 +1161,14 @@ $$
 Equating the currents:
 
 $$
-k_n(V_M-V_{TN})^2
-=
+k_n(V_M-V_{TN})^2=
 k_p(V_{DD}-V_M-|V_{TP}|)^2
 $$
 
 Taking square roots:
 
 $$
-\sqrt{k_n}(V_M-V_{TN})
-=
+\sqrt{k_n}(V_M-V_{TN})=
 \sqrt{k_p}(V_{DD}-V_M-|V_{TP}|)
 $$
 
@@ -1205,16 +1181,14 @@ $$
 Then:
 
 $$
-V_M-V_{TN}
-=
+V_M-V_{TN}=
 r(V_{DD}-V_M-|V_{TP}|)
 $$
 
 Rearranging:
 
 $$
-V_M+rV_M
-=
+V_M+rV_M=
 V_{TN}+r(V_{DD}-|V_{TP}|)
 $$
 
@@ -1289,7 +1263,6 @@ The actual SKY130 compact models include additional physical effects, so the sim
 
 The objective of this experiment is to compare the voltage transfer characteristics of long-channel and short-channel CMOS inverters.
 
-
 ### Simulation Setup
 
 | Parameter | Long-Channel Inverter | Short-Channel Inverter |
@@ -1309,28 +1282,23 @@ $$
 (W/L)_N=\frac{5}{2}=2.5
 $$
 
-
 For the short-channel inverter:
 
 $$
 (W/L)_N=\frac{0.84}{0.15}=5.6
 $$
 
-
 The ratios are close between the two configurations, allowing a comparison of channel-length effects while keeping transistor sizing approximately proportional.
-
-
 
 **Long-Channel and Short-Channel CMOS netlist**
 
-| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc-netlist.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc-netlist.png) |
+| ![Long-channel CMOS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc-netlist.png) | ![Short-channel CMOS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc-netlist.png) |
 |:--:|:--:|
 
 **Long-Channel and Short-Channel CMOS \(V_{in}\)-\(V_{out}\) Plot**
 
-| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc.png) |
+| ![Long-channel CMOS VTC plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc.png) | ![Short-channel CMOS VTC plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc.png) |
 |:--:|:--:|
-
 
 ## Observation: Long-Channel vs Short-Channel CMOS VTC
 
@@ -1338,10 +1306,9 @@ The ratios are close between the two configurations, allowing a comparison of ch
 
 | Parameter | Long-Channel CMOS | Short-Channel CMOS |
 |---|---:|---:|
-| Channel length (\(L\) | 2 µm |	0.15 µm |
+| Channel length (\(L\)) | 2 µm | 0.15 µm |
 | Switching Threshold (\(V_M\)) | 0.62 V | 0.84 V |
 | Switching Behaviour | Sharp transition | Gradual transition |
-
 
 ### Key Observations
 
@@ -1350,6 +1317,7 @@ The ratios are close between the two configurations, allowing a comparison of ch
 2. **Switching Behaviour:** The long-channel inverter exhibits a sharp transition from logic HIGH to logic LOW, whereas the short-channel inverter exhibits a more gradual transition.
 
 The long-channel CMOS inverter switches more sharply and has a narrower transition region. In comparison, the short-channel inverter has a higher switching threshold and a wider transition region.
+
 ---
 
 # 8. Conclusion
@@ -1367,4 +1335,3 @@ Finally, the inverter simulations showed that reducing channel length changes th
 **Overall, the experiments demonstrate that channel length has an important influence on MOSFET current characteristics and CMOS inverter performance. Understanding these effects is essential when analysing and designing CMOS circuits using modern semiconductor technologies.**
 
 ---
-
