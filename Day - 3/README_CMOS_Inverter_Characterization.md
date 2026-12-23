@@ -1,6 +1,5 @@
 # CMOS Inverter Characterization – Static Behaviour Analysis
 
-> **README formatting note:** Display equations use GitHub-supported `$$ ... $$` math blocks, and inline symbols use `$ ... $`.
 
 ## Table of Contents
 
@@ -19,6 +18,7 @@
    - [Transient Analysis](#45-transient-analysis)
    - [Characterization Results](#46-characterization-results)
    - [Key Observations](#47-key-observations)
+5. [Conclusion](#5-conclusion)
 
 ## 1. Introduction
 
@@ -70,7 +70,7 @@ The important parameters are:
 
 ---
 # Static Behaviour
-## 2. Switching Threshold Voltage ($V_M$)
+## 2. Switching Threshold Voltage
 
 The switching threshold voltage is the point at which the input voltage is equal to the output voltage.
 
@@ -339,8 +339,7 @@ The factored current equation is:
 $$
 \begin{aligned}
 &k_nV_{dsatn}
-\left[(V_M-V_{tn})-\frac{V_{dsatn}}{2}\right]\\
-={}&-k_pV_{dsatp}
+\left[(V_M-V_{tn})-\frac{V_{dsatn}}{2}\right]\={}&-k_pV_{dsatp}
 \left[(V_M-V_{DD}-V_{tp})-\frac{V_{dsatp}}{2}\right]
 \end{aligned}
 $$
@@ -350,8 +349,8 @@ Taking the negative sign inside the bracket:
 $$
 \begin{aligned}
 &k_nV_{dsatn}
-\left[(V_M-V_{tn})-\frac{V_{dsatn}}{2}\right]\\
-={}&k_pV_{dsatp}
+\left[(V_M-V_{tn})-\frac{V_{dsatn}}{2}\right]\=
+{}&k_pV_{dsatp}
 \left[(-V_M+V_{DD}+V_{tp})+\frac{V_{dsatp}}{2}\right]
 \end{aligned}
 $$
@@ -359,8 +358,7 @@ $$
 Separating the gain terms:
 
 $$
-\frac{k_nV_{dsatn}}{k_pV_{dsatp}}
-=
+\frac{k_nV_{dsatn}}{k_pV_{dsatp}}=
 \frac{
 (-V_M+V_{DD}+V_{tp})+\dfrac{V_{dsatp}}{2}
 }{
@@ -371,8 +369,7 @@ $$
 Taking the reciprocal:
 
 $$
-\frac{k_pV_{dsatp}}{k_nV_{dsatn}}
-=
+\frac{k_pV_{dsatp}}{k_nV_{dsatn}}=
 \frac{
 (V_M-V_{tn})-\dfrac{V_{dsatn}}{2}
 }{
@@ -384,8 +381,7 @@ Substituting the gain factors:
 
 $$
 \boxed{
-\frac{W_p/L_p}{W_n/L_n}
-=
+\frac{W_p/L_p}{W_n/L_n}=
 \frac{
 k'_nV_{dsatn}
 \left[(V_M-V_{tn})-\dfrac{V_{dsatn}}{2}\right]
@@ -444,14 +440,14 @@ VTC analysis is performed using a DC sweep of the input voltage from 0 V to 1.8 
 The output voltage is recorded for every input voltage to obtain the inverter transfer curve.
 
 **VTC Waveforms**
-
-| Run | PMOS Width | VTC Image |
-|:---:|:---:|---|
-| 1 | 0.84 µm | ![VTC 1](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-1.png) |
-| 2 | 0.72 µm | ![VTC 2](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-2.png) |
-| 3 | 1.08 µm | ![VTC 3](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-3.png) |
-| 4 | 1.44 µm | ![VTC 4](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-4.png) |
-| 5 | 1.80 µm | ![VTC 5](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-5.png) |
+ 
+| Run | VTC Image |
+|:---:|---|
+| 1 | ![VTC 1](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-1.png) |
+| 2 | ![VTC 2](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-2.png) |
+| 3 | ![VTC 3](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-3.png) |
+| 4 | ![VTC 4](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-4.png) |
+| 5 | ![VTC 5](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/vtc-5.png) |
 
 ### 4.5 Transient Analysis
 
@@ -459,12 +455,16 @@ Transient analysis is performed by applying a pulse input and observing the inve
 
 The output rise time is measured from 10% to 90% of the output swing. The output fall time is measured from 90% to 10% of the output swing.
 
-$$
-t_r=t_{90\%}-t_{10\%}
-$$
+**Rise Time:**
 
 $$
-t_f=t_{10\%,fall}-t_{90\%,fall}
+t_r = t_{90%} - t_{10%}
+$$
+
+**Fall Time:**
+
+$$
+t_f = t_{10%} - t_{90%}
 $$
 
 **Simulation Netlist**
@@ -475,11 +475,11 @@ $$
 
 | Run | Transient Waveform |
 |:---:|---|
-| 1 | ![Transient 1](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-1.png) |
-| 2 | ![Transient 2](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-2.png) |
-| 3 | ![Transient 3](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-3.png) |
-| 4 | ![Transient 4](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-4.png) |
-| 5 | ![Transient 5](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-5.png) |
+| 1 |  ![Transient 1](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-1.png) |
+| 2 |  ![Transient 2](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-2.png) |
+| 3 |  ![Transient 3](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-3.png) |
+| 4 |  ![Transient 4](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-4.png) |
+| 5 |  ![Transient 5](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/trans-5.png) |
 
 ### 4.6 Characterization Results
 
@@ -489,13 +489,13 @@ $$
 \frac{dV_{out}}{dV_{in}}=-1
 $$
 
-| Run | NMOS W/L (µm) | PMOS W/L (µm) | Rise time $t_r$ (ns) | Fall time $t_f$ (ns) | $V_M$ (V) | $V_{OL}$ (V) | $V_{OH}$ (V) | $V_{IL}$ (V) | $V_{IH}$ (V) | $NM_L$ (V) | $NM_H$ (V) |
-|:---:|:---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0.84 / 0.15 | 0.84 / 0.15 | 0.335 | 0.142 | 0.84 | 0.05 | 1.75 | 0.69 | 1.07 | 0.64 | 0.68 |
-| 2 | 0.36 / 0.15 | 0.72 / 0.15 | 0.268 | 0.282 | 0.86 | 0.06 | 1.74 | 0.73 | 1.04 | 0.67 | 0.70 |
-| 3 | 0.36 / 0.15 | 1.08 / 0.15 | 0.263 | 0.288 | 0.90 | 0.07 | 1.73 | 0.78 | 1.00 | 0.71 | 0.73 |
-| 4 | 0.36 / 0.15 | 1.44 / 0.15 | 0.203 | 0.286 | 0.89 | 0.08 | 1.72 | 0.79 | 0.94 | 0.71 | 0.78 |
-| 5 | 0.36 / 0.15 | 1.80 / 0.15 | 0.161 | 0.136 | 0.90 | 0.08 | 1.72 | 0.78 | 0.94 | 0.70 | 0.78 |
+| Run | NMOS W/L (µm) | PMOS W/L (µm) | Rise time $t_r$ (ns) | Fall time $t_f$ (ns) | $V_M$ (V) | 
+|:---:|:---:|:---:|---:|---:|---:|
+| 1 | 0.84 / 0.15 | 0.84 / 0.15 | 0.335 | 0.142 | 0.84 | 
+| 2 | 0.36 / 0.15 | 0.72 / 0.15 | 0.268 | 0.282 | 0.86 | 
+| 3 | 0.36 / 0.15 | 1.08 / 0.15 | 0.263 | 0.288 | 0.90 | 
+| 4 | 0.36 / 0.15 | 1.44 / 0.15 | 0.203 | 0.286 | 0.89 |
+| 5 | 0.36 / 0.15 | 1.80 / 0.15 | 0.161 | 0.136 | 0.90 | 
 
 ### 4.7 Key Observations
 
@@ -515,26 +515,13 @@ This indicates improved output charging capability with increased PMOS width.
 
 Fall time depends mainly on NMOS drive strength and output capacitance. The observed values should be interpreted alongside parasitic capacitance and the simulation setup.
 
-**4. Noise Margin**
 
-The measured noise margins remain within:
-
-$$
-0.64V\leq NM_L\leq0.71V
-$$
-
-$$
-0.68V\leq NM_H\leq0.78V
-$$
-
-The inverter maintains substantial noise margins across the tested configurations.
-
-**5. Transistor Sizing**
+**4. Transistor Sizing**
 
 PMOS sizing affects the balance between pull-up and pull-down networks. Appropriate sizing helps achieve the required switching threshold and timing performance.
 
 
-
+---
 
 ### 5. Conclusion
 
