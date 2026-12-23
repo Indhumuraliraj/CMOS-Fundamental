@@ -29,6 +29,7 @@
 This repo records my study of the **NMOS transistor** and a **SPICE simulation** of I<sub>D</sub> vs V<sub>DS</sub>.
 
 What is circuit design?
+
 Circuit design means connecting building blocks such as gates and flip-flops in a particular way to perform a function. Every one of these blocks is made of **CMOS transistors**, so the speed of a chip depends on how its transistors behave.
 
 CMOS (Complementary Metal-Oxide-Semiconductor) technology is the
@@ -54,6 +55,7 @@ because transistor characteristics directly influence:
 
 
 What is SPICE?
+
 SPICE is a circuit simulation engine that uses predefined device models. It needs two inputs:
 
 - **Model file:** constant parameters of the fabrication process, such as V<sub>T0</sub>, γ and mobility.
@@ -1154,27 +1156,28 @@ The `tt` keyword selects the typical process corner in the model library. The ex
 
 ---
 
-# 4. Conclusion
 
-This project explains the operation of an NMOS transistor from its physical structure to its electrical characteristics using first-order mathematical analysis and SPICE simulation.
+## Conclusion
 
-The NMOS is a four-terminal device consisting of gate, drain, source and body. A positive gate-to-source voltage repels holes from the p-type substrate surface and attracts electrons towards the gate oxide interface. When the gate voltage reaches the threshold voltage, a strong inversion layer is formed.
+- NMOS is a four-terminal MOSFET consisting of Gate, Drain, Source and Body.
+- The transistor operates in three regions: **Cut-off, Linear and Saturation**, depending on the applied gate-to-source and drain-to-source voltages.
+       1. **Cut-off region:** When \(V_{GS}<V_T\), a strong inversion channel is absent and the ideal drain current is approximately zero.
+        2. **Linear region:** When \(V_{GS}>V_T\) and \(V_{DS}<V_{GS}-V_T\), a continuous channel exists and the device behaves approximately as a voltage-controlled resistor.
+        3. **Saturation region:** When \(V_{DS}\geq V_{GS}-V_T\), pinch-off begins near the drain and the current becomes primarily controlled by gate overdrive in the ideal long-channel model.
+- **Threshold Voltage (\(V_T\))** is the minimum gate-to-source voltage required to form a strong inversion channel.
+- **Body Effect** explains how the threshold voltage increases when the body-to-source reverse-bias voltage increases.
+- In the **Cut-off Region**, \(V_{GS} < V_T\), so the transistor remains OFF and ideally no drain current flows.
+- In the **Linear Region**, \(V_{GS} > V_T\) and \(V_{DS} < V_{GS}-V_T\), allowing current to flow through the formed channel.
+- In the **Saturation Region**, pinch-off occurs near the drain, and the drain current becomes approximately independent of \(V_{DS}\) in the ideal long-channel model.
+- First-order analysis helps derive the drain-current equations for both linear and saturation regions.
+- SKY130 SPICE simulations help verify theoretical calculations and study the practical behaviour of NMOS transistors.
+- The \(I_D\)–\(V_{DS}\) characteristics illustrate the transition between cut-off, linear and saturation regions.
 
-The threshold voltage is affected by the body-to-source bias. When \(V_{SB}=0\), the threshold voltage is \(V_{T0}\). When \(V_{SB}\) becomes positive, the source-body junction is more reverse biased, the depletion region becomes wider and a higher gate voltage is required to form the inversion channel. This is called the body effect.
+**Overall:** Understanding NMOS operation, threshold voltage, body effect and drain-current characteristics provides a strong foundation for CMOS circuit design and semiconductor device analysis.
 
-The NMOS has three principal operating regions in the long-channel model:
 
-1. **Cut-off region:** When \(V_{GS}<V_T\), a strong inversion channel is absent and the ideal drain current is approximately zero.
-2. **Linear region:** When \(V_{GS}>V_T\) and \(V_{DS}<V_{GS}-V_T\), a continuous channel exists and the device behaves approximately as a voltage-controlled resistor.
-3. **Saturation region:** When \(V_{DS}\geq V_{GS}-V_T\), pinch-off begins near the drain and the current becomes primarily controlled by gate overdrive in the ideal long-channel model.
 
-The first-order drain-current derivation shows that the linear-region current depends on \(V_{GS}\), \(V_{DS}\), \(V_T\), mobility, oxide capacitance and the transistor \(W/L\) ratio. The ideal saturation current is proportional to the square of the gate overdrive voltage.
 
-Practical devices do not behave exactly like the ideal equations. Channel-length modulation causes a slight increase in current in saturation, while velocity saturation and other short-channel effects change the current behaviour in smaller devices.
-
-Finally, ngspice and the SKY130 PDK allow the theoretical characteristics to be checked using a compact transistor model. By sweeping \(V_{DS}\) for different \(V_{GS}\) values, the cut-off, linear and saturation regions can be observed in the \(I_D\)-versus-\(V_{DS}\) graph.
-
-**Overall, the combination of device physics, mathematical derivation and SPICE simulation provides the foundation for understanding transistor behaviour and CMOS circuit design.**
 
 ---
 
