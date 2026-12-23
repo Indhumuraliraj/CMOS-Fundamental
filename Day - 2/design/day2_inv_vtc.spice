@@ -1,0 +1,36 @@
+*Model Description
+.param temp=27
+
+
+*Including sky130 library files
+.lib "sky130_fd_pr/models/sky130.lib.spice" tt
+
+
+*Netlist Description
+
+*short channel*
+XM1 out in vdd vdd sky130_fd_pr__pfet_01v8 w=0.84 l=0.15 
+
+*long channel*
+XM1 out in vdd vdd sky130_fd_pr__pfet_01v8 w=5 l=2
+
+
+
+Cload out 0 50fF
+
+Vdd vdd 0 1.8V
+Vin in 0 1.8V
+
+*simulation commands
+
+.op
+
+.dc Vin 0 1.8 0.01
+
+.control
+run
+setplot dc1
+display
+.endc
+
+.end
