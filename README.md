@@ -17,20 +17,31 @@
 This repo records my study of the **NMOS transistor** and a **SPICE simulation** of I<sub>D</sub> vs V<sub>DS</sub>.
 
 ### What is circuit design?
-Circuit design means connecting building blocks such as AND gates, OR gates and flip-flops in a particular way to perform a function. Every one of these blocks is made of **CMOS transistors**, so the speed of a chip depends on how its transistors behave.
+Circuit design means connecting building blocks such as gates and flip-flops in a particular way to perform a function. Every one of these blocks is made of **CMOS transistors**, so the speed of a chip depends on how its transistors behave.
 
-**CMOS** (Complementary MOS) uses two transistor types together: **NMOS**, which turns ON with a high gate voltage, and **PMOS**, which turns ON with a low gate voltage. The simplest CMOS circuit is the inverter.
+CMOS (Complementary Metal-Oxide-Semiconductor) technology is the
+fundamental technology used in modern integrated-circuit design. It uses
+two types of MOSFETs: NMOS (N-channel MOSFET) and PMOS (P-channel
+MOSFET).
 
-![CMOS inverter](images/inverter.svg)
+A MOSFET is a voltage-controlled semiconductor device. The voltage
+applied to its gate terminal controls the current flowing between its
+drain and source terminals. The gate voltage creates an electric field
+that changes the charge concentration at the semiconductor surface and
+controls the formation of a conducting channel.
 
-| Vin | PMOS | NMOS | Vout |
-|---|---|---|---|
-| Low | ON | OFF | High |
-| High | OFF | ON | Low |
+Understanding MOSFET operation is essential for CMOS circuit design
+because transistor characteristics directly influence:
 
-The load capacitance C<sub>L</sub> must be charged and discharged through the transistors, and that takes time: the **delay**. Changing the **W/L ratio** changes the current and therefore the delay.
+-   Power consumption.
+-   Propagation delay and switching speed.
+-   Noise performance.
+-   Circuit reliability.
+-   Transistor sizing and area.
+-   Static and dynamic behaviour of digital circuits.
 
-### What is SPICE?
+
+## What is SPICE?
 SPICE is a circuit simulation engine that uses predefined device models. It needs two inputs:
 
 - **Model file:** constant parameters of the fabrication process, such as V<sub>T0</sub>, γ and mobility.
@@ -38,13 +49,51 @@ SPICE is a circuit simulation engine that uses predefined device models. It need
 
 It produces current and voltage **waveforms**. Delay measured from these waveforms fills an accurate **delay table**.
 
+
+## Objectives
+
+1.  Understand the physical structure and working principle of an NMOS
+    transistor.
+2.  Study the cut-off, linear, and saturation operating regions.
+3.  Understand threshold voltage and body effect.
+4.  Derive the first-order drain-current equations for the linear and
+    saturation regions.
+5.  Understand pinch-off and channel-length modulation.
+6.  Create a SPICE netlist and simulate an NMOS transistor using SKY130
+    technology.
+7.  Analyse the drain current versus drain-to-source voltage (`ID`
+    versus `VDS`) characteristics.
+
+------------------------------------------------------------------------
+
 ---
 
 ## 2. Introduction to NMOS
 
-**NMOS** means N-channel Metal Oxide Semiconductor. It is a **four-terminal** device.
+# 2. Introduction to NMOS
+
+## 2.1 Structure and working principle
+
+NMOS stands for N-channel Metal-Oxide-Semiconductor Field-Effect
+Transistor.
 
 ![NMOS cross-section]()
+
+An NMOS transistor has four terminals:
+
+
+
+| Terminal | What it is | Why it is there |
+|---|---|---|
+| Gate (G) | Poly-silicon or metal electrode above the thin oxide | Controls the transistor: its voltage creates or removes the channel |
+| Source (S) | n+ region, at the lower potential in an NMOS | Supplies the electrons that flow through the channel |
+| Drain (D) | n+ region, at the higher potential | Collects the electrons; V<sub>DS</sub> between drain and source drives the current |
+| Body (B) | Connection to the p-substrate | Fixes the substrate voltage, keeps the body-source and body-drain junctions off, and affects V<sub>T</sub> (body effect) |
+
+### Physical structure
+
+An enhancement-mode NMOS transistor generally consists of:
+
 
 | Part | What it is | Why it is there |
 |---|---|---|
@@ -54,28 +103,55 @@ It produces current and voltage **waveforms**. Delay measured from these wavefor
 | Gate oxide | Very thin SiO₂ | Insulates the gate while letting its electric field act on silicon |
 | Gate | Poly-silicon or metal | Controls the channel |
 
-### Terminals
-
-A **terminal** is an electrical connection point through which we apply a voltage to the transistor or take current from it.
-
-| Terminal | What it is | Why it is there |
-|---|---|---|
-| Gate (G) | Poly-silicon or metal electrode above the thin oxide | Controls the transistor: its voltage creates or removes the channel |
-| Source (S) | n+ region, at the lower potential in an NMOS | Supplies the electrons that flow through the channel |
-| Drain (D) | n+ region, at the higher potential | Collects the electrons; V<sub>DS</sub> between drain and source drives the current |
-| Body (B) | Connection to the p-substrate | Fixes the substrate voltage, keeps the body-source and body-drain junctions off, and affects V<sub>T</sub> (body effect) |
+The gate is insulated from the semiconductor by the oxide layer.
+Therefore, the gate and the semiconductor surface form a capacitor-like
+structure. The gate voltage controls the electric field and the charge
+concentration beneath the oxide.
 
 ---
 
 ### 2.1 Cut-off region
 
-**Condition:** `Vgs < Vt`
+The cut-off region is the operating condition in which an NMOS
+transistor is OFF because the gate-to-source voltage is below the
+threshold voltage.
+
+The condition is:
+
+\[ V\_{GS} \< V\_{TH} \]
+
+Where:
+
+-   (V\_{GS}) = gate-to-source voltage.
+-   (V\_{TH}) = threshold voltage.
+
+
 
 ![Threshold voltage]()
 
+### Working principle
+
+-   The applied gate voltage is insufficient to establish a strong
+    inversion channel.
+-   A depletion region may exist, but a continuous strong-inversion
+    channel is not formed.
+-   There is no significant channel current in the ideal first-order
+    model.
+-   A practical MOSFET can still have subthreshold current and leakage
+    current.
+
+For the ideal first-order model:
+
+\[ `\boxed{I_D = 0}`{=tex} \]
+
+**Important:** The transistor does not become perfectly non-conducting
+below threshold in a real device. Subthreshold conduction and junction
+leakage can produce a small current.
+
+
 #### Threshold voltage
 
-1. Start with Vgs = 0, and Drain, Source and Body connected to ground.
+1. Start with Vgs is in, and Drain, Source and Body connected to ground.
 2. Substrate-source and substrate-drain act as two p-n junctions.
 3. Both junctions are OFF, so the Source to Drain resistance is very high and no current flows.
 4. A positive Vgs on the gate repels holes from the surface, leaving a **depletion region** of fixed negative charge.
@@ -118,7 +194,13 @@ $$V_t = V_{t0}$$
 ```
 $$V_t = V_{t0} + \gamma\left(\sqrt{|-2\phi_f + V_{SB}|} - \sqrt{|-2\phi_f|}\right)$$
 ````
+#### Comparison
 
+| Point | V<sub>BS</sub> = 0 | V<sub>SB</sub> = +ve |
+|---|---|---|
+| Source-body depletion region | Normal | Wider |
+| Gate voltage needed for inversion | Lower | Higher |
+| Threshold voltage | V<sub>T0</sub> | Greater than V<sub>T0</sub> |
 
 ---
 
