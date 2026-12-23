@@ -242,7 +242,8 @@ $$
 - The source-body junction has no externally applied reverse bias.
 - The threshold voltage is the zero-body-bias threshold voltage.
 - The gate needs the normal threshold voltage to establish strong inversion.
-- 
+
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/body(vbs)%20%3D%200-result.png)
 
 $$
 \boxed{V_T=V_{T0}}
@@ -250,7 +251,7 @@ $$
 
 Here, $V_{T0}$ is the threshold voltage when source and body are at the same potential.
 
-![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/body(vbs)%20%3D%200-result.png)
+
 
 ### Case 2: $V_{SB}>0$ V
 
@@ -266,6 +267,8 @@ $$
 - The depletion region becomes wider.
 - More gate voltage is required to establish strong inversion.
 - The threshold voltage increases.
+- 
+![imge](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/body(vbs)%3D%2Bve-result.png)
 
 Therefore:
 
@@ -275,7 +278,7 @@ $$
 
 This is the body effect.
 
-![imge](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%201/images/body(vbs)%3D%2Bve-result.png)
+
 
 ### Body-effect equation
 
@@ -392,7 +395,7 @@ As $V(x)$ increases from source to drain, the magnitude of the inversion charge 
 ### Linear-region condition
 
 $$
-\boxed{0\leq V_{DS}<V_{GS}-V_T}
+\boxed{0\leq V_{DS} < V_{GS}-V_T}
 $$
 
 The channel exists from source to drain.
@@ -466,11 +469,7 @@ Integrate from source to drain:
 - $V=0$ to $V=V_{DS}$
 
 $$
-\int_0^L I_D\,dx
-=
-\mu_n C_{ox}W
-\int_0^{V_{DS}}
-(V_{GS}-V-V_T)\,dV
+\int_0 ^ L I_D dx = \mu_n C_{ox}W \int_0^{V_{DS}}(V_{GS}-V-V_T)\,dV
 $$
 
 Since $I_D$ is constant along the channel:
@@ -544,7 +543,7 @@ $$
 
 Always check the definition of $K_n$ or $k_n$ before comparing equations.
 
-### Small-$V_{DS}$ approximation
+### Small ($V_{DS}$) approximation
 
 When:
 
@@ -564,7 +563,7 @@ $$
 
 This shows why the device behaves approximately as a resistor in the small-$V_{DS}$ part of the linear region.
 
-### Example using the handwritten-note values
+### Example 
 
 Given:
 
@@ -616,7 +615,6 @@ A numerical current cannot be calculated without a numerical value for $\beta_n$
 ---
 
 ## 2.6 Saturation region and pinch-off
-![image]()
 
 As $V_{DS}$ increases, the channel potential near the drain also increases.
 
