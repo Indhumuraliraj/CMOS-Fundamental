@@ -18,8 +18,6 @@
    - [Transient Analysis](#45-transient-analysis)
    - [Characterization Results](#46-characterization-results)
    - [Key Observations](#47-key-observations)
-   - [Repository Structure](#48-repository-structure)
-   - [How to Run](#49-how-to-run)
 
 ## 1. Introduction
 
@@ -48,7 +46,7 @@ The inverter consists of:
 
 **Circuit Diagram:**
 
-![CMOS Inverter Circuit]()
+![CMOS Inverter Circuit](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/inverter.png)
 
 ### Static Behaviour
 
@@ -74,6 +72,8 @@ The important parameters are:
 ## 2. Switching Threshold Voltage (\(V_M\))
 
 The switching threshold voltage is the point at which the input voltage is equal to the output voltage.
+
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%203/images/switching%20threshold.png)
 
 \[
 \boxed{V_{in}=V_{out}=V_M}
