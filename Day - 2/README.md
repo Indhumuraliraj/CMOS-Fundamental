@@ -815,13 +815,17 @@ The W/L ratios are approximately equal so that the effect of channel length can 
 
 **Long-Channel and Short-Channel NMOS netlist**
 
-| ![Long-channel NMOS VDS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long%20-netlist%20vds.png) | ![Short-channel NMOS VDS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds-netlist.png) |
+| Long Channel (L = 2 µm) | Short Channel (L = 0.15 µm) |
 |:--:|:--:|
+| ![Long-channel NMOS VDS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long%20-netlist%20vds.png) | ![Short-channel NMOS VDS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds-netlist.png) |
+
 
 **Long-Channel and Short-Channel NMOS \(I_D\)-\(V_{DS}\) Plot**
 
-| ![Long-channel NMOS VDS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vds.png) | ![Short-channel NMOS VDS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds.png) |
+| Long Channel (L = 2 µm) | Short Channel (L = 0.15 µm) |
 |:--:|:--:|
+| ![Long-channel NMOS VDS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vds.png) | ![Short-channel NMOS VDS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds.png) |
+
 
 ### Observation
 
@@ -847,13 +851,16 @@ $$
 
 **Long-Channel and Short-Channel NMOS netlist**
 
-| ![Long-channel NMOS VGS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs-netlist.png) | ![Short-channel NMOS VGS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs-netlist.png) |
+| Long Channel (L = 2 µm) | Short Channel (L = 0.15 µm) |
 |:--:|:--:|
+| ![Long-channel NMOS VGS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs-netlist.png) | ![Short-channel NMOS VGS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs-netlist.png) |
 
 **Long-Channel and Short-Channel NMOS \(I_D\)-\(V_{GS}\) Plot**
 
-| ![Long-channel NMOS VGS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs.png) | ![Short-channel NMOS VGS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs.png) |
+| Long Channel (L = 2 µm) | Short Channel (L = 0.15 µm) |
 |:--:|:--:|
+| ![Long-channel NMOS VGS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs.png) | ![Short-channel NMOS VGS plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs.png) |
+
 
 ### Simulation Results
 
@@ -1163,13 +1170,18 @@ The ratios are close between the two configurations, allowing a comparison of ch
 
 **Long-Channel and Short-Channel CMOS netlist**
 
-| ![Long-channel CMOS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc-netlist.png) | ![Short-channel CMOS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc-netlist.png) |
+| Long Channel (L = 2 µm) | Short Channel (L = 0.15 µm) |
 |:--:|:--:|
+| ![Long-channel CMOS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc-netlist.png) | ![Short-channel CMOS netlist](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc-netlist.png) |
+
 
 **Long-Channel and Short-Channel CMOS \(V_{in}\)-\(V_{out}\) Plot**
 
-| ![Long-channel CMOS VTC plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc.png) | ![Short-channel CMOS VTC plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc.png) |
+
+| Long Channel (L = 2 µm) | Short Channel (L = 0.15 µm) |
 |:--:|:--:|
+| ![Long-channel CMOS VTC plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc.png) | ![Short-channel CMOS VTC plot](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc.png) |
+
 
 ## Observation: Long-Channel vs Short-Channel CMOS VTC
 
