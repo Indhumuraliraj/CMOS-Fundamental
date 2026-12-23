@@ -1,8 +1,4 @@
 # CMOS Circuit Design and SPICE Simulation using SKY130 Technology
-
-
-> **focus:** Understand the physical operation of an NMOS transistor, derive its long-channel drain-current equations, and verify its \(I_D\)-versus-\(V_{DS}\) characteristics using ngspice and the SKY130 Process Design Kit (PDK).
-
 ---
 
 ## Table of Contents
@@ -14,7 +10,7 @@
    - [2.3 Body effect: two body-bias cases](#23-body-effect-two-body-bias-cases)
    - [2.4 Linear (resistive) region](#24-linear-resistive-region)
    - [2.5 First-order analysis and drain-current derivation](#25-first-order-analysis-and-drain-current-derivation)
-   - [2.6 Saturation region and pinch-off](#26-saturation-region-and-pinch-off)
+   - [2.6 Saturation region](#26-saturation-region)
    - [2.7 Saturation drain-current derivation](#27-saturation-drain-current-derivation)
    - [2.8 Summary of operating regions](#28-summary-of-operating-regions)
 3. [SPICE Simulation using SKY130](#3-spice-simulation-using-sky130)
@@ -23,7 +19,6 @@
    - [3.3 SPICE netlist and command explanation](#33-spice-netlist-and-command-explanation)
    - [3.4 Running the simulation](#34-running-the-simulation)
    - [3.5 Understanding the ID–VDS graph](#35-understanding-the-idvds-graph)
-
 4. [Conclusion](#4-conclusion)
 
 
@@ -31,42 +26,57 @@
 
 # 1. Introduction
 
-CMOS stands for **Complementary Metal-Oxide-Semiconductor**. It is the fundamental technology used to implement digital integrated circuits such as inverters, NAND gates, NOR gates, processors, memories and many other semiconductor systems.
+This repo records my study of the **NMOS transistor** and a **SPICE simulation** of I<sub>D</sub> vs V<sub>DS</sub>.
 
-A CMOS logic gate is constructed by connecting **NMOS and PMOS transistors** in a particular arrangement. The transistor dimensions, especially the width-to-length ratio (\(W/L\)), affect the current-driving capability, switching behaviour, power consumption and propagation delay of the circuit.
+### What is circuit design?
+Circuit design means connecting building blocks such as gates and flip-flops in a particular way to perform a function. Every one of these blocks is made of **CMOS transistors**, so the speed of a chip depends on how its transistors behave.
 
-Before fabricating an integrated circuit, its electrical behaviour must be studied. Fabrication is expensive, so designers use circuit simulation to predict the behaviour of transistors and circuits.
+CMOS (Complementary Metal-Oxide-Semiconductor) technology is the
+fundamental technology used in modern integrated-circuit design. It uses
+two types of MOSFETs: NMOS (N-channel MOSFET) and PMOS (P-channel
+MOSFET).
 
-**SPICE** means *Simulation Program with Integrated Circuit Emphasis*. It is used to simulate circuit voltages, currents, operating points, transient waveforms and device characteristics.
+A MOSFET is a voltage-controlled semiconductor device. The voltage
+applied to its gate terminal controls the current flowing between its
+drain and source terminals. The gate voltage creates an electric field
+that changes the charge concentration at the semiconductor surface and
+controls the formation of a conducting channel.
 
-SPICE-based transistor characterisation is important in the VLSI flow because:
+Understanding MOSFET operation is essential for CMOS circuit design
+because transistor characteristics directly influence:
 
-- It helps verify transistor operation before fabrication.
-- It helps measure current and voltage characteristics.
-- It helps study the effect of transistor width and length.
-- It helps evaluate propagation delay for different input slews and output loads.
-- It supports the creation of standard-cell timing models and delay tables used by static timing analysis (STA).
-- It helps study process, voltage and temperature (PVT) variations.
+-   Power consumption.
+-   Propagation delay and switching speed.
+-   Noise performance.
+-   Circuit reliability.
+-   Transistor sizing and area.
+-   Static and dynamic behaviour of digital circuits.
 
-For example, a standard-cell delay table commonly stores delay and output-transition information for combinations of input transition (slew) and output load capacitance. SPICE simulations are one of the important sources used to characterise these cells.
 
-### Basic CMOS inverter concept
+## What is SPICE?
+SPICE is a circuit simulation engine that uses predefined device models. It needs two inputs:
 
-```mermaid
-flowchart TD
-    A["Input voltage VIN"] --> B["PMOS transistor"]
-    A --> C["NMOS transistor"]
-    D["VDD"] --> B
-    C --> E["VSS / GND"]
-    B --> F["Output VOUT"]
-    C --> F
-    F --> G["Load capacitance CL"]
-```
+- **Model file:** constant parameters of the fabrication process, such as V<sub>T0</sub>, γ and mobility.
+- **SPICE netlist:** a text description of the circuit connections, transistor sizes and applied voltages.
 
-- When the input is LOW, the PMOS is ON and the NMOS is OFF. The output is pulled towards \(V_{DD}\).
-- When the input is HIGH, the NMOS is ON and the PMOS is OFF. The output is pulled towards ground.
+It produces current and voltage **waveforms**. Delay measured from these waveforms fills an accurate **delay table**.
 
-This project first studies the NMOS transistor in detail, then uses SPICE to examine its drain-current characteristics.
+
+## Objectives
+
+1.  Understand the physical structure and working principle of an NMOS
+    transistor.
+2.  Study the cut-off, linear, and saturation operating regions.
+3.  Understand threshold voltage and body effect.
+4.  Derive the first-order drain-current equations for the linear and
+    saturation regions.
+5.  Understand pinch-off and channel-length modulation.
+6.  Create a SPICE netlist and simulate an NMOS transistor using SKY130
+    technology.
+7.  Analyse the drain current versus drain-to-source voltage (`ID`
+    versus `VDS`) characteristics.
+
+---------
 
 ---
 
@@ -88,6 +98,16 @@ The gate is insulated from the channel by the oxide. Therefore, ideally, the gat
 
 ## 2.1 NMOS structure and four terminals
 
+**Structure of NMOS**
+![image]()
+
+1. **P-type substrate:** The base semiconductor region. Holes are its majority carriers.
+2. **N+ source and drain:** Heavily doped regions that provide low-resistance contacts for electrons.
+3. **Gate oxide:** A thin insulating layer, typically silicon dioxide or a suitable gate dielectric.
+4. **Gate electrode:** Poly-Si or metal placed above the oxide. Its voltage controls the surface electric field.
+5. **Isolation region:** Separates neighbouring devices electrically.
+6. **Body contact:** Provides an electrical connection to the substrate.
+
 An NMOS is a **four-terminal device**.
 
 | Terminal | Symbol | Function |
@@ -97,49 +117,7 @@ An NMOS is a **four-terminal device**.
 | Source | S | Terminal through which electrons enter the channel |
 | Body/Bulk | B | P-type substrate terminal; influences threshold voltage |
 
-### Simplified NMOS cross-section
 
-```text
-                    Gate (G)
-              ┌─────────────────┐
-              │  Poly / Metal   │
-              └─────────────────┘
-                 Gate oxide
-              ═══════════════════
-       n+ Source                 n+ Drain
-       ┌───────┐               ┌───────┐
-       │       │               │       │
-  ┌────┴───────┴───────────────┴───────┴────┐
-  │                                         │
-  │             P-type substrate            │
-  │                                         │
-  └─────────────────────────────────────────┘
-                       │
-                    Body (B)
-
-        Isolation structures separate devices.
-```
-
-**Structure explanation**
-
-1. **P-type substrate:** The base semiconductor region. Holes are its majority carriers.
-2. **N+ source and drain:** Heavily doped regions that provide low-resistance contacts for electrons.
-3. **Gate oxide:** A thin insulating layer, typically silicon dioxide or a suitable gate dielectric.
-4. **Gate electrode:** Poly-Si or metal placed above the oxide. Its voltage controls the surface electric field.
-5. **Isolation region:** Separates neighbouring devices electrically.
-6. **Body contact:** Provides an electrical connection to the substrate.
-
-### NMOS symbol and terminal order
-
-The four terminals are Gate, Drain, Source and Body. In a SPICE MOSFET instance, the node order is:
-
-```text
-Mname  Drain  Gate  Source  Bulk  ModelName  W=...  L=...
-```
-
-This is **D-G-S-B**, not the order in which the terminals happen to be drawn in a particular symbol.
-
-For a conventional NMOS with the body connected to ground, the body is often tied to the source when the source is also at ground. The body connection must still be specified in the netlist.
 
 ## 2.2 Threshold voltage and cut-off region
 
@@ -165,6 +143,7 @@ V_{GS}=0
 - The NMOS is OFF in the ideal long-channel model.
 
 ### Stage 2: Positive gate voltage and depletion
+![image]()
 
 When a positive \(V_{GS}\) is applied:
 
@@ -174,6 +153,7 @@ When a positive \(V_{GS}\) is applied:
 - The depletion-region width increases as the gate voltage increases.
 
 ### Stage 3: Strong inversion
+![image]()
 
 When \(V_{GS}\) reaches the threshold voltage:
 
@@ -184,6 +164,7 @@ When \(V_{GS}\) reaches the threshold voltage:
 This condition is called **strong inversion**.
 
 The gate voltage at which strong inversion is conventionally defined is the threshold voltage.
+
 
 ### Cut-off region
 
@@ -221,16 +202,16 @@ If \(V_{GS}>V_T\) but \(V_{DS}=0\), a channel exists but the ideal DC drain curr
 
 The body terminal influences the threshold voltage. This phenomenon is called the **body effect** or **substrate-bias effect**.
 
-For clarity, this README uses:
+Two cases:
 
 \[
-V_{SB}=V_S-V_B
+V_{SB}=0
 \]
 
-and:
+and
 
 \[
-V_{BS}=V_B-V_S=-V_{SB}
+V_{BS}= +V_{SB}
 \]
 
 For a conventional NMOS body-effect discussion, the body is at a lower or equal potential than the source. Therefore, \(V_{SB}\geq 0\).
@@ -242,6 +223,9 @@ When source and body are at the same potential:
 \[
 V_{SB}=0
 \]
+
+![image]()
+
 
 - The source-body junction has no externally applied reverse bias.
 - The threshold voltage is the zero-body-bias threshold voltage.
@@ -260,6 +244,8 @@ When the source is at a higher potential than the body:
 \[
 V_{SB}>0
 \]
+![image]()
+
 
 - The source-body PN junction becomes more reverse biased.
 - The depletion region becomes wider.
@@ -329,8 +315,11 @@ where \(\varepsilon_{ox}\) is oxide permittivity and \(t_{ox}\) is oxide thickne
 | Gate voltage needed for inversion | Lower | Higher |
 
 **Voltage notation warning:** Some notes use \(V_{BS}\), while the standard body-effect equation above uses \(V_{SB}\). If \(V_{BS}=V_B-V_S\) is defined, then a positive \(V_{SB}\) corresponds to a negative \(V_{BS}\). Always state the voltage reference before assigning a sign.
+----
+## 2.4 Linear (resistive) region
 
-## 2.4 Linear (triode/resistive) region
+![image]()
+
 
 When the gate-to-source voltage exceeds the threshold voltage, an inversion channel forms.
 
@@ -490,7 +479,7 @@ I_D=
 }
 \]
 
-This is the **long-channel triode or linear-region equation**.
+This is the **long-channel linear-region equation**.
 
 ### Step 5: Define the process transconductance parameter
 
@@ -557,7 +546,7 @@ I_D\approx
 
 This shows why the device behaves approximately as a resistor in the small-\(V_{DS}\) part of the linear region.
 
-### Example using the handwritten-note values
+### Example 
 
 Given:
 
@@ -1189,20 +1178,3 @@ Finally, ngspice and the SKY130 PDK allow the theoretical characteristics to be 
 
 ---
 
-# 5. References
-
-1. [Original project repository – CMOS Circuit Design and SPICE Simulation using SKY130](https://github.com/samhitausharma-droid/CMOS-Circuit-Design-SKY130)
-2. [SKY130 Open-Source PDK](https://github.com/google/skywater-pdk)
-3. [ngspice documentation](https://ngspice.sourceforge.io/docs.html)
-4. [SkyWater PDK documentation](https://skywater-pdk.readthedocs.io/)
-
----
-
-## Notes on model and equation accuracy
-
-- The analytical equations in this README are **first-order, long-channel equations**. They are not a replacement for the SKY130 compact model.
-- The body-effect equation uses \(V_{SB}=V_S-V_B\). If using \(V_{BS}\), reverse the sign.
-- The ideal cut-off model assumes zero subthreshold current; real devices have leakage.
-- The ideal saturation equation ignores channel-length modulation. The \((1+\lambda V_{DS})\) expression is a simple correction.
-- The example SPICE netlist must be adapted to the exact model path, model name, supported geometry and syntax in the installed SKY130 PDK.
-- Simulation results such as threshold voltage and drain current should be reported from the actual ngspice output, not assumed from the ideal equations.
