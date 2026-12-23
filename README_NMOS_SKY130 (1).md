@@ -28,37 +28,62 @@
 
 ---
 
-# 1. Introduction
+## 1. Introduction
+This repo records my study of the **NMOS transistor** and a **SPICE simulation** of I<sub>D</sub> vs V<sub>DS</sub>.
 
-CMOS stands for **Complementary Metal-Oxide-Semiconductor**. It is the fundamental technology used to implement digital integrated circuits such as inverters, NAND gates, NOR gates, processors, memories and many other semiconductor systems.
+#### 1.1 What is circuit design?
 
-A CMOS logic gate is constructed by connecting **NMOS and PMOS transistors** in a particular arrangement. The transistor dimensions, especially the width-to-length ratio ($W/L$), affect the current-driving capability, switching behaviour, power consumption and propagation delay of the circuit.
+Circuit design means connecting building blocks such as gates and flip-flops in a particular way to perform a function. Every one of these blocks is made of **CMOS transistors**, so the speed of a chip depends on how its transistors behave.
 
-Before fabricating an integrated circuit, its electrical behaviour must be studied. Fabrication is expensive, so designers use circuit simulation to predict the behaviour of transistors and circuits.
+CMOS (Complementary Metal-Oxide-Semiconductor) technology is the
+fundamental technology used in modern integrated-circuit design. It uses
+two types of MOSFETs: NMOS (N-channel MOSFET) and PMOS (P-channel
+MOSFET).
 
-**SPICE** means *Simulation Program with Integrated Circuit Emphasis*. It is used to simulate circuit voltages, currents, operating points, transient waveforms and device characteristics.
+A MOSFET is a voltage-controlled semiconductor device. The voltage
+applied to its gate terminal controls the current flowing between its
+drain and source terminals. The gate voltage creates an electric field
+that changes the charge concentration at the semiconductor surface and
+controls the formation of a conducting channel.
 
-SPICE-based transistor characterisation is important in the VLSI flow because:
+Understanding MOSFET operation is essential for CMOS circuit design
+because transistor characteristics directly influence:
 
-- It helps verify transistor operation before fabrication.
-- It helps measure current and voltage characteristics.
-- It helps study the effect of transistor width and length.
-- It helps evaluate propagation delay for different input slews and output loads.
-- It supports the creation of standard-cell timing models and delay tables used by static timing analysis (STA).
-- It helps study process, voltage and temperature (PVT) variations.
+-   Power consumption.
+-   Propagation delay and switching speed.
+-   Noise performance.
+-   Circuit reliability.
+-   Transistor sizing and area.
+-   Static and dynamic behaviour of digital circuits.
 
-For example, a standard-cell delay table commonly stores delay and output-transition information for combinations of input transition (slew) and output load capacitance. SPICE simulations are one of the important sources used to characterise these cells.
 
-![image]()
+#### 1.2 What is SPICE?
 
-- When the input is LOW, the PMOS is ON and the NMOS is OFF. The output is pulled towards $V_{DD}$.
-- When the input is HIGH, the NMOS is ON and the PMOS is OFF. The output is pulled towards ground.
+SPICE is a circuit simulation engine that uses predefined device models. It needs two inputs:
 
-This project first studies the NMOS transistor in detail, then uses SPICE to examine its drain-current characteristics.
+- **Model file:** constant parameters of the fabrication process, such as V<sub>T0</sub>, γ and mobility.
+- **SPICE netlist:** a text description of the circuit connections, transistor sizes and applied voltages.
 
----
+It produces current and voltage **waveforms**. Delay measured from these waveforms fills an accurate **delay table**.
 
-# 2. Introduction to NMOS
+
+#### 1.3 Objectives
+
+1.  Understand the physical structure and working principle of an NMOS
+    transistor.
+2.  Study the cut-off, linear, and saturation operating regions.
+3.  Understand threshold voltage and body effect.
+4.  Derive the first-order drain-current equations for the linear and
+    saturation regions.
+5.  Understand pinch-off and channel-length modulation.
+6.  Create a SPICE netlist and simulate an NMOS transistor using SKY130
+    technology.
+7.  Analyse the drain current versus drain-to-source voltage (`ID`
+    versus `VDS`) characteristics.
+
+---------
+
+## 2. Introduction to NMOS
 
 NMOS stands for **N-Channel Metal-Oxide-Semiconductor Field-Effect Transistor**.
 
