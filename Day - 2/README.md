@@ -12,7 +12,7 @@
 6. [CMOS Voltage Transfer Characteristic (VTC)](#6-cmos-voltage-transfer-characteristic-vtc)
 7. [Lab 2: Long-Channel vs Short-Channel CMOS Inverter](#7-lab-2-long-channel-vs-short-channel-cmos-inverter)
 8. [Conclusion](#8-conclusion)
-9. [Acknowledgements](#9-acknowledgements)
+
 
 ---
 
@@ -126,7 +126,7 @@ The effective channel length decreases slightly, causing drain current to increa
 
 ## 3.1 What is Velocity Saturation?
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/voltage%20saturation.png)
 
 Velocity saturation is a short-channel effect in which the velocity of charge carriers approaches a maximum value even when the electric field continues to increase.
 
@@ -833,12 +833,12 @@ The W/L ratios are approximately equal so that the effect of channel length can 
 
 **Long-Channel and Short-Channel NMOS netlist**
 
-| ![NMOS Id-Vds Comparison](images/Id_Vds.png) |  ![NMOS Id-Vds Comparison](images/Id_Vds.png) |
+| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long%20-netlist%20vds.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds-netlist.png) |
 |:--:|:--:|
 
 **Long-Channel and Short-Channel NMOS \(I_D\)-\(V_{DS}\) Plot**
 
-| ![NMOS Id-Vds Comparison](images/Id_Vds.png) |  ![NMOS Id-Vds Comparison](images/Id_Vds.png) |
+| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vds.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vds.png) |
 |:--:|:--:|
 
 ### Observation
@@ -865,12 +865,12 @@ $$
 
 **Long-Channel and Short-Channel NMOS netlist**
 
-| ![NMOS Id-Vds Comparison](images/Id_Vds.png) |  ![NMOS Id-Vds Comparison](images/Id_Vds.png) |
+| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs-netlist.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs-netlist.png) |
 |:--:|:--:|
 
 **Long-Channel and Short-Channel NMOS \(I_D\)-\(V_{GS}\) Plot**
 
-| ![NMOS Id-Vgs Comparison](images/Id_Vgs.png)  | ![NMOS Id-Vgs Comparison](images/Id_Vgs.png) |
+| ![NMOS Id-Vgs Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vgs.png)  | ![NMOS Id-Vgs Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vgs.png) |
 |:--:|:--:|
 
 ### Simulation Results
@@ -1009,7 +1009,7 @@ The VTC helps us understand:
 
 Step 0 – Define the Terminal Voltages
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%20%200.png)
 
 Consider a CMOS inverter with:
 
@@ -1043,7 +1043,7 @@ V_{DSP}=V_{out}-V_{DD}
 
 Step 1 – Convert the PMOS Gate Voltage
 
-![image]()
+![image](()
 
 The PMOS gate-to-source voltage is negative with respect to its source. To express it using the common input-voltage reference, rewrite it as:
 
@@ -1319,12 +1319,12 @@ The ratios are close between the two configurations, allowing a comparison of ch
 
 **Long-Channel and Short-Channel CMOS netlist**
 
-| ![NMOS Id-Vds Comparison](images/Id_Vds.png) |  ![NMOS Id-Vds Comparison](images/Id_Vds.png) |
+| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc-netlist.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc-netlist.png) |
 |:--:|:--:|
 
 **Long-Channel and Short-Channel CMOS \(V_{in}\)-\(V_{out}\) Plot**
 
-| ![NMOS Id-Vds Comparison](images/Id_Vds.png) |  ![NMOS Id-Vds Comparison](images/Id_Vds.png) |
+| ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/long-vtc.png) |  ![NMOS Id-Vds Comparison](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/short-vtc.png) |
 |:--:|:--:|
 
 
