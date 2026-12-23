@@ -991,6 +991,10 @@ $$
 V_{out}\approx 0
 $$
 
+#### Circuit Design
+
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/cmos-vtc.png)
+
 ## 6.2 What is Voltage Transfer Characteristic?
 
 The Voltage Transfer Characteristic (VTC) is a graph that shows how the output voltage changes with respect to the input voltage.
@@ -1043,7 +1047,7 @@ V_{DSP}=V_{out}-V_{DD}
 
 Step 1 – Convert the PMOS Gate Voltage
 
-![image](()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%201.png)
 
 The PMOS gate-to-source voltage is negative with respect to its source. To express it using the common input-voltage reference, rewrite it as:
 
@@ -1055,7 +1059,7 @@ This conversion maps the PMOS gate-voltage reference to the common input voltage
 
 Step 2 – Convert the PMOS Drain Voltage
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%202.png)
 
 The PMOS drain-to-source voltage is also negative. Convert it into the source-to-drain voltage:
 
@@ -1067,7 +1071,7 @@ This transformation expresses the PMOS drain-voltage reference in terms of the c
 
 Step 3 – Obtain the NMOS Characteristics
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%203.png)
 
 The NMOS source is connected to ground. Therefore, its gate and drain voltages are already expressed using the common input and output references:
 
@@ -1083,7 +1087,7 @@ Hence, the NMOS output characteristics can be used directly without any voltage-
 
 Step 4 – Combine the NMOS and PMOS Characteristics
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%204.png)
 
 After converting the PMOS voltage references, both transistor characteristics can be compared using the same input and output voltage references.
 
@@ -1097,7 +1101,7 @@ The intersection of the NMOS and PMOS output-characteristic curves gives the ope
 
 Step 5 – Form the CMOS VTC
 
-![image]()
+![image](https://github.com/Indhumuraliraj/CMOS-Fundamental/blob/main/Day%20-%202/images/step%20-%205.png)
 
 Repeat the intersection process for different input voltages and record the corresponding output voltage.
 
