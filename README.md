@@ -1,509 +1,319 @@
-# CMOS Fundamentals: Day 1
+# CMOS Circuit Design and SPICE Simulation using SKY130
 
-**NMOS structure, threshold voltage, body effect, linear and saturation regions**
+## Table of Contents
 
-## Contents
-
-- [Introduction](#introduction)
-1. [Circuit design and SPICE](#1-circuit-design-and-spice)
-2. [NMOS structure](#2-nmos-structure)
-3. [Threshold voltage](#3-threshold-voltage)
-4. [Cut-off region](#4-cut-off-region)
-5. [Body effect](#5-body-effect)
-6. [Resistive operation](#6-resistive-operation)
-7. [Linear region (drain current derivation)](#7-linear-region-drain-current-derivation)
-8. [Pinch-off effect](#8-pinch-off-effect)
-9. [Saturation region](#9-saturation-region)
-10. [Channel length modulation](#10-channel-length-modulation)
-11. [SPICE setup (Day 2 preview)](#11-spice-setup-day-2-preview)
-12. [Formula sheet](#12-formula-sheet)
-- [Conclusion](#conclusion)
+1. [Introduction](#1-introduction)
+2. [Introduction to NMOS](#2-introduction-to-nmos)
+   - [2.1 Cut-off region](#21-cut-off-region)
+   - [2.2 Linear region](#22-linear-resistive-region)
+   - [2.3 Saturation region](#23-saturation-region)
+3. [SPICE Simulation](#3-spice-simulation)
+4. [Conclusion](#4-conclusion)
 
 ---
 
-## Introduction
+## 1. Introduction
 
-Digital circuits such as gates and flip-flops are built from MOS transistors, so their speed depends on how each transistor conducts current. These notes study the **NMOS transistor**: its structure, how a channel forms, and how the drain current behaves in the **cut-off, linear (resistive) and saturation** regions. They also introduce **SPICE**, which uses these device models to simulate circuits.
+This repo records my study of the **NMOS transistor** and a **SPICE simulation** of I<sub>D</sub> vs V<sub>DS</sub>.
 
-```mermaid
-flowchart LR
-    A["Cut-off<br/>V_GS < V_T"] --> B["Linear / resistive<br/>V_DS < V_GS - V_T"]
-    B --> C["Pinch-off<br/>V_DS = V_GS - V_T"]
-    C --> D["Saturation<br/>V_DS > V_GS - V_T"]
-```
+### What is circuit design?
+Circuit design means connecting building blocks such as AND gates, OR gates and flip-flops in a particular way to perform a function. Every one of these blocks is made of **CMOS transistors**, so the speed of a chip depends on how its transistors behave.
 
----
+**CMOS** (Complementary MOS) uses two transistor types together: **NMOS**, which turns ON with a high gate voltage, and **PMOS**, which turns ON with a low gate voltage. The simplest CMOS circuit is the inverter.
 
-## 1. Circuit design and SPICE
+![CMOS inverter](images/inverter.svg)
 
-Circuit design means connecting logic blocks (AND, OR, flip-flops) in a particular way. These blocks are built from CMOS transistors.
+| Vin | PMOS | NMOS | Vout |
+|---|---|---|---|
+| Low | ON | OFF | High |
+| High | OFF | ON | Low |
 
-### CMOS inverter
+The load capacitance C<sub>L</sub> must be charged and discharged through the transistors, and that takes time: the **delay**. Changing the **W/L ratio** changes the current and therefore the delay.
 
-```text
-              VDD
-               |
-           ||--+
-     +----o||        PMOS
-     |     ||--+
-     |         |
-Vin -+         +--------+---- Vout
-     |         |        |
-     |     ||--+       === CL
-     +-----||        NMOS
-           ||--+        |
-               |       GND
-              VSS
-```
+### What is SPICE?
+SPICE is a circuit simulation engine that uses predefined device models. It needs two inputs:
 
-### From circuit to delay table
+- **Model file:** constant parameters of the fabrication process, such as V<sub>T0</sub>, γ and mobility.
+- **SPICE netlist:** a text description of the circuit connections, transistor sizes and applied voltages.
 
-```mermaid
-flowchart LR
-    A["CMOS circuit"] --> B["SPICE simulation"]
-    B --> C["Output waveform"]
-    C --> D["Delay"]
-    D --> E["Delay table"]
-```
-
-- SPICE simulation gives the waveforms from which circuit delay is measured.
-- Changing the **W/L ratio** of the transistors changes the delay.
-
-> **Note:** A Vout versus Vin curve (voltage transfer characteristic) shows switching behaviour. Delay is measured from a **transient** simulation, Vout versus time.
+It produces current and voltage **waveforms**. Delay measured from these waveforms fills an accurate **delay table**.
 
 ---
 
-## 2. NMOS structure
+## 2. Introduction to NMOS
 
-**NMOS** = N-channel Metal Oxide Semiconductor. It has **four terminals**: Gate (G), Drain (D), Source (S) and Body (B).
+**NMOS** means N-channel Metal Oxide Semiconductor. It is a **four-terminal** device.
 
-### Symbol
+![NMOS cross-section]()
 
-```text
-                 Drain
-                   |
-              ||---+
-   Gate ------||<------- Body
-              ||---+
-                   |
-                 Source
-```
-
-### Cross-section
-
-```text
-              S                G                D
-              |          +-----+-----+          |
-              |          | Poly-Si / |          |
-              |          |Metal gate |          |
-   +------+   |          +-----------+          |   +------+
-   |      |   |          |Gate oxide |          |   |      |
-   | SiO2 +---+----------+-----------+----------+---+ SiO2 |
-   |      |     n+       |           |     n+       |      |
-   +------+--------------+           +--------------+------+
-   |                                                       |
-   |                     P-substrate                       |
-   |                                                       |
-   +---------------------------+---------------------------+
-                               |
-                               B
-```
-
-| Part | Role |
-|---|---|
-| P-substrate | Base of the device (body) |
-| Two SiO₂ isolation regions | Separate neighbouring devices |
-| n+ diffusion regions | Heavily doped source and drain |
-| Gate oxide | Insulates the gate from the channel |
-| Poly-Si / metal gate | Control electrode |
-
----
-
-## 3. Threshold voltage
-
-### Initial condition: V_GS = 0
-
-- Drain, source and body are all connected to ground.
-- Body–source (B–S) and body–drain (B–D) form **p-n junctions** (n+ and p behave like diodes).
-- Both junctions are **OFF**, so the source–drain resistance is very high.
-- **No conduction** takes place.
-
-### Applying a positive V_GS
-
-```text
-        S (GND)            G (+)            D (GND)
-          |            + + + + + +             |
-          |           ===============          |   <- gate
-          |           ---------------          |   <- oxide
-      [   n+   ]       -  -  -  -  -       [   n+   ]
-       \        ·.....................·            /
-        \_______   depletion region     ___________/
-
-                        P-substrate
-                             |
-                          B (GND)
-```
-
-1. The positive gate **repels holes** (positive carriers) away from the surface.
-2. Negative charge is left under the gate, forming a **depletion region**.
-3. Increasing V_GS **widens** the depletion region.
-4. At a high enough V_GS, **strong inversion** occurs: the surface of the p-substrate turns n-type.
-5. Electrons from the heavily doped n+ source gather under the gate.
-6. A **continuous n-channel** forms between source and drain.
-
-```text
-          n+        channel (electrons)        n+
-       [______]●●●●●●●●●●●●●●●●●●●●●●●●●●●●●[______]
-                       P-substrate
-```
-
-> **Threshold voltage (V_T)** is the value of V_GS at which strong inversion occurs.
-
-```mermaid
-flowchart TD
-    A["V_GS = 0: no channel"] --> B["Small positive V_GS: holes repelled"]
-    B --> C["Depletion region forms and widens"]
-    C --> D["V_GS = V_T: strong inversion"]
-    D --> E["n-channel connects source and drain"]
-```
-
----
-
-## 4. Cut-off region
-
-**Condition:**
-
-```math
-V_{GS} < V_T \quad\Rightarrow\quad I_D \approx 0
-```
-
-- No continuous n-channel exists between source and drain.
-- The B–S and B–D p-n junctions are OFF, so the source–drain resistance is very high.
-- A positive V_GS below V_T only creates a depletion region.
-- The transistor behaves as an **open switch**.
-
-### Turning the transistor ON
-
-Once V_GS exceeds V_T, a small V_DS drives current through the channel. Electrons move from source to drain, so **conventional current flows from drain to source**.
-
-With V_DS = 0, the gate-to-channel voltage is **V_GS at every point** along the channel.
-
----
-
-## 5. Body effect
-
-Here a potential is applied to the body, making the source positive with respect to the body (V_SB > 0).
-
-```text
-                               G (+V_GS)
-              S                    |                 D
-              |             ===============          |
-        +-----+---------[  n+  ]           [  n+  ]--+
-        |                 \_______       _______/
-      (+)              wider depletion region
-     V_SB                      P-substrate
-      (-)                           |
-        |                           B
-        +---------------------------+
-```
-
-- The source–body **depletion region gets wider**.
-- Holes are pulled towards the more negative body terminal, away from the source junction.
-- A **larger V_GS** is now needed to form the channel, so **V_T increases**.
-
-| Condition | Threshold voltage |
-|---|---|
-| V_SB = 0 | V_T = V_T0 (at strong inversion) |
-| V_SB > 0 | V_T = V_T0 + extra term due to body effect |
-
-### SPICE model equation
-
-```math
-\boxed{V_T = V_{T0} + \gamma\left(\sqrt{\left|-2\phi_F + V_{SB}\right|} - \sqrt{\left|-2\phi_F\right|}\right)}
-```
-
-| Symbol | Meaning |
-|---|---|
-| V_T0 | Threshold voltage at V_SB = 0 (a process constant) |
-| γ | Body effect coefficient |
-| φ_F | Fermi potential |
-| V_SB | Source-to-body voltage |
-
-V_T is **not constant**: it changes with V_SB.
-
----
-
-## 6. Resistive operation
-
-**Condition:** V_GS > V_T with a small V_DS.
-
-A higher V_GS puts more charge carriers in the channel, giving a larger conducting area between source and drain.
-
-```math
-Q_i \propto (V_{GS} - V_T)
-```
-
-**Example values:** V_GS = 1 V, V_DS = 0.05 V, V_T = 0.45 V.
-
-```text
-              S (GND)           G (+V_GS)          D (+V_DS)
-                 |          ===============           |
-              [  n+  ]●●●●●●●●●●●●●●●●●●●●●●●●●●●●●[  n+  ]
-                      |<----------- L ----------->|
-                      x = 0        V(x)         x = L
-                      V = 0                     V = V_DS
-                             P-substrate
-                                  |
-                                 GND
-```
-
-- **W** is the channel width and **L** is the channel length.
-- The **effective channel length** is less than the drawn length because of the fabrication process.
-- **V(x)** is the channel voltage at a point x. It rises from 0 at the source to V_DS at the drain, so there is a **voltage gradient** and the voltage is not constant.
-
-### Charge at position x
-
-```math
-\text{Effective gate-to-channel voltage} = V_{GS} - V(x)
-```
-
-```math
-Q_i(x) = -C_{ox}\left(\left[V_{GS} - V(x)\right] - V_T\right)
-```
-
-This comes from Q = CV. The negative sign shows that the carriers are electrons.
-
-### Gate oxide capacitance (per unit area)
-
-```math
-C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}}
-```
-
-```math
-\varepsilon_{ox} = 3.97\,\varepsilon_0 \approx 3.5 \times 10^{-11}\ \text{F/m}
-```
-
-- ε_ox is the oxide permittivity (3.97 is the relative permittivity of SiO₂).
-- t_ox is the oxide thickness, taken from the technology file.
-- C_ox is a constant for a given process.
-
----
-
-## 7. Linear region (drain current derivation)
-
-### Two types of current
-
-| Current | Cause |
-|---|---|
-| **Drift** | Potential difference |
-| **Diffusion** | Difference in carrier concentration |
-
-This first-order analysis uses **drift current**.
-
-### Step 1: Current = velocity × charge × width
-
-```math
-I_D = -v_n(x)\, Q_i(x)\, W
-```
-
-### Step 2: Carrier velocity = mobility × electric field
-
-```math
-v_n(x) = -\mu_n E(x) = \mu_n \frac{dV}{dx}
-```
-
-### Step 3: Substitute
-
-```math
-I_D = \mu_n C_{ox} W \left[V_{GS} - V(x) - V_T\right] \frac{dV}{dx}
-```
-
-### Step 4: Separate variables and integrate
-
-Limits: x goes from 0 to L, and V goes from 0 to V_DS.
-
-```math
-\int_0^L I_D\,dx = \mu_n C_{ox} W \int_0^{V_{DS}} \left(V_{GS} - V - V_T\right) dV
-```
-
-I_D is the same at every x, and V_GS and V_T are constants. V varies, so it stays inside the integral.
-
-```math
-I_D L = \mu_n C_{ox} W \left[(V_{GS} - V_T)V - \frac{V^2}{2}\right]_0^{V_{DS}}
-```
-
-### Step 5: Result (linear / triode region)
-
-```math
-\boxed{I_D = \mu_n C_{ox}\frac{W}{L}\left[(V_{GS} - V_T)V_{DS} - \frac{V_{DS}^2}{2}\right]}
-```
-
-Valid for V_DS < V_GS − V_T.
-
-### Parameters
-
-```math
-k_n' = \mu_n C_{ox} \quad \text{(process transconductance)}
-```
-
-```math
-k_n = k_n'\frac{W}{L} \quad \text{(gain factor)}
-```
-
-### Small V_DS approximation
-
-When V_DS is very small, V_DS²/2 can be neglected:
-
-```math
-\boxed{I_D \approx k_n (V_{GS} - V_T)\, V_{DS}}
-```
-
-I_D is then a **linear function of V_DS**, and the transistor behaves like a resistor.
-
----
-
-## 8. Pinch-off effect
-
-At the drain end, the gate-to-channel voltage is **V_GS − V_DS**. As V_DS increases, this falls.
-
-| Case | Drain-end condition | What happens |
+| Part | What it is | Why it is there |
 |---|---|---|
-| 1 | V_GS − V_DS > V_T | Channel exists all the way; charge carries current |
-| 2 | V_GS − V_DS = V_T | Pinch-off begins at the drain |
-| 3 | V_GS − V_DS < V_T | No channel near the drain |
+| P-substrate | Lightly doped p-type silicon | Base in which the device is built |
+| Isolation regions (two, SiO₂) | Thick oxide at both sides | Separate neighbouring transistors |
+| n+ regions (two) | Heavily doped diffusion | Source and drain, which supply and collect electrons |
+| Gate oxide | Very thin SiO₂ | Insulates the gate while letting its electric field act on silicon |
+| Gate | Poly-silicon or metal | Controls the channel |
 
-**Example:** with V_GS = 1 V and V_T = 0.45 V, pinch-off begins at **V_DS = 0.55 V**.
+### Terminals
 
-The source side of the channel stays the same, while the drain side disappears.
+A **terminal** is an electrical connection point through which we apply a voltage to the transistor or take current from it.
 
-```text
-  Linear                  Onset of pinch-off        Saturation
-
-  S      G      D         S      G      D           S      G      D
-  n+ ███████████ n+       n+ ████▇▆▅▃▂▁  n+         n+ ████▇▅▃▁     n+
-                                                              ^
-                                                        pinch-off point
-```
-
-**Pinch-off condition:**
-
-```math
-V_{GS} - V_{DS} \le V_T
-```
-
-Current **still flows**, but it no longer increases linearly. The voltage across the conducting channel is fixed at V_GS − V_T, so extra V_DS has (to first order) no effect.
+| Terminal | What it is | Why it is there |
+|---|---|---|
+| Gate (G) | Poly-silicon or metal electrode above the thin oxide | Controls the transistor: its voltage creates or removes the channel |
+| Source (S) | n+ region, at the lower potential in an NMOS | Supplies the electrons that flow through the channel |
+| Drain (D) | n+ region, at the higher potential | Collects the electrons; V<sub>DS</sub> between drain and source drives the current |
+| Body (B) | Connection to the p-substrate | Fixes the substrate voltage, keeps the body-source and body-drain junctions off, and affects V<sub>T</sub> (body effect) |
 
 ---
 
-## 9. Saturation region
+### 2.1 Cut-off region
 
-**Condition:**
+**Condition:** `Vgs < Vt`
 
-```math
-V_{GS} > V_T \quad\text{and}\quad V_{DS} \ge V_{GS} - V_T
+![Threshold voltage]()
+
+#### Threshold voltage
+
+1. Start with Vgs = 0, and Drain, Source and Body connected to ground.
+2. Substrate-source and substrate-drain act as two p-n junctions.
+3. Both junctions are OFF, so the Source to Drain resistance is very high and no current flows.
+4. A positive Vgs on the gate repels holes from the surface, leaving a **depletion region** of fixed negative charge.
+5. Increasing Vgs widens the depletion region.
+6. At a high enough Vgs, the surface of the p-substrate turns n-type. This is **strong inversion**.
+7. Electrons from the heavily doped n+ source gather under the gate and form a continuous **n-channel** from source to drain.
+
+> **Threshold voltage (Vt)** is the Vgs at which strong inversion occurs.
+
+Below Vt there is no continuous channel (cut-off). Above Vt the channel exists, and current flows from drain to source once Vds is applied. With Vds = 0, every point of the channel sees the same gate-to-channel voltage, Vgs.
+
+![Threshold voltage]()
+----
+
+#### Body effect
+
+The body effect is the change in Vt caused by a voltage between source and body (Vsb).
+
+**Scenario 1: Vsb = 0**
+
+The channel forms through normal strong inversion:
+`Vt = Vt0`
+
+![Body effect](images/03_body_effect.jpg)
+
 ```
-
-The channel is pinched off near the drain, and I_D is controlled mainly by V_GS.
-
-### Saturation current
-
-Start from the linear equation:
-
-```math
-I_D = k_n\left[(V_{GS} - V_T)V_{DS} - \frac{V_{DS}^2}{2}\right]
+$$V_t = V_{t0}$$
 ```
+**Scenario 2: Vsb = +ve** (source at a higher potential than body)
 
-Substitute V_DS = V_GS − V_T:
+- The source-body junction becomes more reverse biased.
+- The depletion region widens, mainly near the source.
+- More gate voltage is needed to reach strong inversion, so **Vgs --> Vgs + V1 increases**.
+- The channel formation need V1 amount of voltage to form strong inversion:
 
-```math
-I_D = k_n\left[(V_{GS} - V_T)^2 - \frac{(V_{GS} - V_T)^2}{2}\right]
+`Vt = Vt0 + V1`, where V1 is the extra voltage due to body effect.
+
+![Body effect](images/03_body_effect.jpg)
+
 ```
+$$V_t = V_{t0} + \gamma\left(\sqrt{|-2\phi_f + V_{SB}|} - \sqrt{|-2\phi_f|}\right)$$
+````
 
-```math
-I_D = k_n (V_{GS} - V_T)^2\left(1 - \frac{1}{2}\right)
-```
-
-```math
-\boxed{I_D = \frac{k_n'}{2}\frac{W}{L}(V_{GS} - V_T)^2}
-```
-
-### Output characteristic (I_D versus V_DS)
-
-```text
-  I_D
-   |   linear :        saturation
-   |          :  ______________________  higher V_GS
-   |          : /
-   |         /:
-   |        / :______________________    lower V_GS
-   |       /  /
-   |      / /
-   |     //
-   |____/________________________________ V_DS
-   |_____________________________________ V_GS < V_T (cut-off)
-```
 
 ---
 
-## 10. Channel length modulation
+### 2.2 Linear (resistive) region
 
-The equation above says the saturation current is constant. **In a real device it is not.**
+**Condition:** `Vgs > Vt` and `Vds ≤ Vgs − Vt`
 
-```mermaid
-flowchart LR
-    A["V_DS increases"] --> B["Drain depletion region widens"]
-    B --> C["Effective channel length decreases"]
-    C --> D["I_D increases slightly"]
-```
+A higher Vgs puts more charge in the channel, so it conducts better. The induced charge is proportional to the **overdrive voltage**: `Qi ∝ (Vgs − Vt)`.
 
-So I_D still depends a little on V_DS:
+**Example:** Vgs = 1 V, Vt = 0.45 V, Vds = 0.05 V (small).
 
-```math
-\boxed{I_D = \frac{k_n'}{2}\frac{W}{L}(V_{GS} - V_T)^2\,(1 + \lambda V_{DS})}
-```
+- Vds creates a voltage gradient along the channel, so the channel voltage is not constant.
+- V(x) is the voltage at point x, with V(0) = 0 at the source and V(L) = Vds at the drain.
+- The gate-to-channel voltage at x is `Vgs − V(x)`.
+- The effective channel length is slightly less than the drawn length because of fabrication.
+
+![Resistive operation](images/04_resistive.jpg)
+
+#### First-order analysis
+
+$$Q_i(x) = -C_{ox}\left([V_{gs} - V(x)] - V_t\right), \qquad C_{ox} = \frac{\varepsilon_{ox}}{t_{ox}}$$
+
+- Cox is the gate oxide capacitance per unit area.
+- εox = 3.97 ε0 ≈ 3.5 × 10⁻¹¹ F/m (oxide permittivity).
+- tox is the oxide thickness, taken from the technology file.
+
+A MOSFET can carry two kinds of current:
+
+- **Drift current:** due to a potential difference.
+- **Diffusion current:** due to a difference in carrier concentration.
+
+The first-order model considers drift current.
+
+![Drift current](images/05_drift_current.jpg)
+
+#### Drain current derivation
+
+Current = carrier velocity × charge per unit area × channel width
+
+$$I_d = -v_n(x)\,Q_i(x)\,W, \qquad v_n(x) = -\mu_n E = \mu_n \frac{dV}{dx}$$
+
+Substituting:
+
+$$I_d\,dx = \mu_n C_{ox} W\,(V_{gs} - V(x) - V_t)\,dV$$
+
+Integrating x from 0 to L and V from 0 to Vds:
+
+$$\int_0^L I_d\,dx = \mu_n C_{ox} W \int_0^{V_{ds}} (V_{gs} - V - V_t)\,dV$$
+
+$$I_d = \mu_n C_{ox}\frac{W}{L}\left[(V_{gs}-V_t)V_{ds} - \frac{V_{ds}^2}{2}\right]$$
+
+- **Process transconductance:** kn' = μn Cox
+- **Gain factor:** kn = kn' (W/L)
+
+When Vds is very small, Vds²/2 can be neglected:
+
+$$I_d \approx k_n (V_{gs} - V_t)\,V_{ds}$$
+
+Id is then linear in Vds, so the transistor behaves like a voltage-controlled resistor.
+
+
+---
+
+### 2.3 Saturation region
+
+**Condition:** `Vds ≥ Vgs − Vt`
+
+#### Pinch-off region
+
+The gate-to-channel voltage at the drain end is `Vgs − Vds`.
+
+| Condition | Channel at drain end |
+|---|---|
+| Vgs − Vds > Vt | Present |
+| Vgs − Vds = Vt | Pinch-off begins |
+| Vgs − Vds < Vt | Disappeared near the drain |
+
+With Vgs = 1 V and Vt = 0.45 V, pinch-off begins at **Vds = 0.55 V**.
+
+Current still flows after pinch-off, because the electric field sweeps electrons across the pinched-off gap into the drain. The voltage across the channel stays fixed at `Vgs − Vt`.
+
+#### Drain current derivation
+
+Put Vds = Vgs − Vt into the linear-region equation:
+
+$$I_d = k_n\left[(V_{gs}-V_t)(V_{gs}-V_t) - \frac{(V_{gs}-V_t)^2}{2}\right]$$
+
+$$I_d = \frac{k_n'}{2}\frac{W}{L}(V_{gs}-V_t)^2$$
+
+This suggests that Id is constant, like an ideal current source.
+
+![Saturation and pinch-off](images/07_saturation.jpg)
+
+#### Channel length modulation
+
+In a real device, increasing Vds widens the drain depletion region and shortens the effective channel. So Id still depends slightly on Vds:
+
+$$I_d = \frac{k_n'}{2}\frac{W}{L}(V_{gs}-V_t)^2\,(1+\lambda V_{ds})$$
 
 λ is the channel length modulation coefficient.
 
-> **Velocity saturation:** the square law predicts that I_D is inversely proportional to L. This holds reasonably for long channels, but breaks down for short channels, where carrier velocity saturates.
+> In short-channel devices, **velocity saturation** also makes the current depart from this square law.
 
----
+## 3. SPICE Simulation
 
-## 11. SPICE setup (Day 2 preview)
+SPICE is a simulation engine with predefined device models.
 
-- SPICE is simulation software: an engine that uses predefined device models.
-- Inputs (currents and voltages) produce **waveforms**.
-- The waveforms are used to build **accurate delay tables**.
-
-```mermaid
-flowchart LR
-    M["Model file (constant SPICE model parameters)"] --> S["SPICE software"]
-    N["SPICE netlist"] --> S
-    S --> W["Waveform"]
-    W --> D["Delay table"]
+```
+SPICE netlist  +  model file  →  SPICE software  →  waveforms  →  delay tables
 ```
 
-**Next:** writing a SPICE netlist, starting from the NMOS symbol.
+- **Netlist:** how the components are connected, their values, and the analysis to run.
+- **Model file:** constant technology parameters (Vt0, γ, μn, tox, λ and others).
 
----
+![SPICE flow](images/08_clm_spice.jpg)
 
-## 12. Formula sheet
+### SPICE netlist (SKY130, Day 1 lab)
 
-| Region | Condition | Drain current |
+```spice
+*Model Description
+.param temp=27
+
+*Including sky130 library files
+.lib "sky130_fd_pr/models/sky130.lib.spice" tt
+
+*Netlist Description
+XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8 w=5 l=2
+R1 n1 in 55
+Vdd vdd 0 1.8V
+Vin in 0 1.8V
+
+*Simulation commands
+.op
+.dc Vdd 0 1.8 0.1 Vin 0 1.8 0.2
+
+.control
+run
+display
+setplot dc1
+.endc
+.end
+```
+
+| Line | Explanation |
+|---|---|
+| `*` | Comment, ignored by SPICE |
+| `.param temp=27` | Defines a parameter named temp with value 27 |
+| `.lib ... tt` | Loads the SKY130 models at the typical-typical corner |
+| `XM1 Vdd n1 0 0 ...` | NMOS; node order is **Drain, Gate, Source, Body**; W = 5 µm, L = 2 µm |
+| `R1 n1 in 55` | 55 Ω resistor between nodes n1 and in |
+| `Vdd vdd 0 1.8V` | Drain supply |
+| `Vin in 0 1.8V` | Gate supply |
+| `.op` | Calculates the DC operating point |
+| `.dc Vdd 0 1.8 0.1 Vin 0 1.8 0.2` | Sweeps Vds from 0 to 1.8 V in 0.1 V steps, for each Vgs from 0 to 1.8 V in 0.2 V steps |
+| `.control ... .endc` | ngspice commands: run, list vectors, select the DC plot |
+
+SKY130 devices are subcircuits, so the instance name starts with **X**. SPICE node names are not case-sensitive, so `Vdd` and `vdd` are the same node.
+
+**Run it** from the `design` folder:
+
+```bash
+git clone https://github.com/kunalg123/sky130CircuitDesignWorkshop.git
+cd sky130CircuitDesignWorkshop/design
+ngspice day1_nfet_idvds_L2_W5.spice
+```
+
+```
+plot -vdd#branch
+```
+
+### Id vs Vds characteristics
+
+![Id vs Vds](images/09_id_vds_plot.jpg)
+
+Each curve is for one value of Vgs. A higher Vgs gives a higher curve.
+
+| Region on the graph | Condition | Behaviour |
 |---|---|---|
-| Cut-off | V_GS < V_T | ≈ 0 |
-| Linear | V_GS > V_T, V_DS < V_GS − V_T | k_n [(V_GS − V_T)V_DS − V_DS²/2] |
-| Saturation | V_GS > V_T, V_DS ≥ V_GS − V_T | (k_n/2)(V_GS − V_T)²(1 + λV_DS) |
+| Cut-off: curves lying on the x-axis | Vgs < Vt | Id ≈ 0 |
+| Linear: steep rising part near the origin | Vds < Vgs − Vt | Id rises almost linearly with Vds, then bends as Vds²/2 grows |
+| Pinch-off: knee of each curve | Vds = Vgs − Vt | Channel just closes at the drain |
+| Saturation: flat part | Vds > Vgs − Vt | Id depends mainly on Vgs, only weakly on Vds |
 
-### Key takeaways
+The knee moves to the right as Vgs increases, because Vgs − Vt is larger.
 
-- V_T is the gate voltage needed for strong inversion.
-- A positive V_SB raises V_T.
-- Small V_DS: the MOSFET acts like a voltage-controlled resistor.
-- Large V_DS: the channel pinches off and the current nearly saturates.
-- W/L is the designer's main control over current and delay.
+## 4. Conclusion
 
----
+- An NMOS is a four-terminal, voltage-controlled device.
+- It turns on when Vgs reaches Vt, the point of strong inversion.
+- A positive Vsb increases Vt (body effect).
+- In the linear region, Id is controlled by both Vgs and Vds.
+- In saturation, Id follows a square law in (Vgs − Vt), with a small dependence on Vds due to channel length modulation.
+- SPICE combines a netlist with a model file to predict these characteristics, which form the basis of delay calculation.
 
-## Conclusion
+## References
 
-An NMOS transistor stays OFF until V_GS reaches the threshold voltage V_T, when strong inversion creates an n-channel. With a small V_DS it behaves like a voltage-controlled resistor. As V_DS reaches V_GS − V_T, the channel pinches off and the device enters saturation, where the current depends mainly on (V_GS − V_T)², with a slight rise due to channel length modulation. Body bias shifts V_T, and the W/L ratio sets the current strength and therefore the delay. These models are the basis for SPICE simulation, the next topic.
+- [CMOS-Circuit-Design-SKY130](https://github.com/samhitausharma-droid/CMOS-Circuit-Design-SKY130) by Samhita U Sharma (structure reference)
+- [sky130CircuitDesignWorkshop](https://github.com/kunalg123/sky130CircuitDesignWorkshop) (lab netlist)
